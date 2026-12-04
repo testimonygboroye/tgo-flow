@@ -7,3 +7,5 @@
 - [Dated report](continuation-2026-12-04.md).
 
 - 4 Dec follow-up: PR #1 head 6d4ff113 passed Backend Tests #47362444244. No new application change, merge, deployment or workspace data change.
+
+- Final 4 Dec follow-up: replaced shared MONGODB_URI_TEST with a per-run disposable MongoDB 7 service and unique database; switched to npm ci, dummy CI credentials, contents:read and persist-credentials:false. The prior run #47365555189 had workspace 404 failures while test cleanup deletes all collections; cross-run interference was a credible risk. New run #47366078593 passed full Jest and TypeScript build. PR #1 remains unmerged/undeployed.
