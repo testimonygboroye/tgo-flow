@@ -6,13 +6,45 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-tests-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 25
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      NODE_ENV: test
+      PORT: 5001
+      MONGODB_URI: mongodb://127.0.0.1:27017/tgo_flow_ci_${{ github.run_id }}_${{ github.run_attempt }}?retryWrites=false
+      JWT_ACCESS_SECRET: tgo-flow-ci-only-access-secret
+      JWT_REFRESH_SECRET: tgo-flow-ci-only-refresh-secret
+      JWT_ACCESS_EXPIRES: 15m
+      JWT_REFRESH_EXPIRES: 7d
+      CLIENT_URL: http://localhost:5173
+      BREVO_API_KEY: ci-only-not-a-real-key
+      SENDER_EMAIL: ci@example.invalid
+      OWNER_EMAIL: ci@example.invalid
+      SENDER_NAME: TGO Flow
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -21,25 +53,12 @@ jobs:
           cache: 'npm'
           cache-dependency-path: server/package-lock.json
 
-      - name: Install dependencies
+      - name: Install locked dependencies
         working-directory: server
-        run: npm install --include=dev
+        run: npm ci --no-audit --no-fund --include=dev
 
       - name: Run tests
         working-directory: server
-        env:
-          NODE_ENV: test
-          PORT: 5001
-          MONGODB_URI: ${{ secrets.MONGODB_URI_TEST }}
-          JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
-          JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
-          JWT_ACCESS_EXPIRES: 15m
-          JWT_REFRESH_EXPIRES: 7d
-          CLIENT_URL: http://localhost:5173
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-          SENDER_EMAIL: testimonygboroye.dev@gmail.com
-          OWNER_EMAIL: testimonygboroye.dev@gmail.com
-          SENDER_NAME: TGO Flow
         run: npm test
 
       - name: Build check
