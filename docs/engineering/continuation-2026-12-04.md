@@ -45,3 +45,16 @@ No workspace membership, role, tenant isolation, invitation validation or task p
 - No additional reproducible application defect justified another source change. PR #1 continues to correct activity actor attribution and removes unusable pending invitations when email delivery fails.
 - [Backend Tests #47362444244](https://github.com/testimonygboroye/tgo-flow/actions/runs/47362444244) passed on the current PR head. The CI workflow runs the backend Jest suite and TypeScript build; no local suite was run.
 - PR #1 is open, non-draft, unmerged and undeployed. PR #2 (email test isolation) and PR #3 (frontend quality gates/locked installs) also remain open. No workspace data or deployment configuration changed.
+
+
+## Final CI isolation follow-up — 4 December 2026, 16:18 Africa/Lagos
+
+The report-only push triggered another backend test run. [Backend Tests #47365555189](https://github.com/testimonygboroye/tgo-flow/actions/runs/47365555189) exposed a test-isolation hazard: the workflow used shared MONGODB_URI_TEST while both integration test files delete every collection on cleanup. Concurrent PR runs could therefore interfere with each other's fixtures. The actual run showed repeated workspace 404s; cross-run collection deletion was identified as a credible cause, not asserted as conclusively proven.
+
+Corrected .github/workflows/test.yml on the PR #1 branch:
+- Starts a disposable MongoDB 7 service for each job.
+- Uses a unique database name derived from GitHub run ID and attempt.
+- Replaces JWT/Brevo secrets with CI-only dummy values; tests mock email delivery where used.
+- Sets contents:read, disables persisted checkout credentials and uses locked npm ci.
+
+Latest [Backend Tests #47366078593](https://github.com/testimonygboroye/tgo-flow/actions/runs/47366078593) passed MongoDB service startup, locked install, full backend Jest suite and TypeScript build. The PR head is [d2d149c7ff91fd104396aececf67d9dc13941b4f](https://github.com/testimonygboroye/tgo-flow/commit/d2d149c7ff91fd104396aececf67d9dc13941b4f). PR #1 remains open, non-draft, unmerged and undeployed. No shared/production database was accessed by the new workflow.
