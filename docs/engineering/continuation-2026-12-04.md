@@ -34,3 +34,14 @@ No workspace membership, role, tenant isolation, invitation validation or task p
 - The separate quality-gate PR #3 remains open for review.
 - No deployment or merge was initiated.
 - Next: review PR #1 and rerun its checks after any base-branch update.
+
+
+## Follow-up run — 4 December 2026, 16:18 Africa/Lagos
+
+**Current main:** [3c5bda54aed2526a71bd7179ab4588ebf8147ff9](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9)  
+**PR #1 head:** [6d4ff11346eb1348f082f7a4cbb3f5362e37d16b](https://github.com/testimonygboroye/tgo-flow/commit/6d4ff11346eb1348f082f7a4cbb3f5362e37d16b)
+
+- Rechecked README, server/client package scripts, task-move controller/service, invitation delivery cleanup, open PRs/issues and current CI. No open non-PR issues were returned.
+- No additional reproducible application defect justified another source change. PR #1 continues to correct activity actor attribution and removes unusable pending invitations when email delivery fails.
+- [Backend Tests #47362444244](https://github.com/testimonygboroye/tgo-flow/actions/runs/47362444244) passed on the current PR head. The CI workflow runs the backend Jest suite and TypeScript build; no local suite was run.
+- PR #1 is open, non-draft, unmerged and undeployed. PR #2 (email test isolation) and PR #3 (frontend quality gates/locked installs) also remain open. No workspace data or deployment configuration changed.
