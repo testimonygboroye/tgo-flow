@@ -18,3 +18,10 @@
 
 ## Final report-head verification
 - The final report/log head `63b481b088ff119f84970f135803ee604c0f6ecd` passed Backend Tests [#47532516954](https://github.com/testimonygboroye/tgo-flow/actions/runs/47532516954). `npm ci --no-audit --no-fund --include=dev`, `npm test` and `npm run build` completed successfully.
+
+
+## Additional open-PR reliability review
+- Reviewed the other open TGO Flow PRs. PR #2's latest recorded run [#46025996827](https://github.com/testimonygboroye/tgo-flow/actions/runs/46025996827) failed: backend integration tests could not initialize because the shared test database retained a duplicate owner email, and frontend build failed because an optional member ID was passed to handlers expecting a string.
+- Consolidated the fixes into [PR #3](https://github.com/testimonygboroye/tgo-flow/pull/3): disposable MongoDB 7 service, unique database per workflow run/attempt, serial Jest execution, test-only email-service mock, a non-secret Brevo placeholder required only by environment validation, and guarded member identity/role handlers. The existing PR #3 branch also retains locked installs and frontend quality gates.
+- First new PR #3 run [#47533429422](https://github.com/testimonygboroye/tgo-flow/actions/runs/47533429422) exposed the missing required `BREVO_API_KEY` environment variable; a non-secret placeholder was added in commit [`2c6ce184`](https://github.com/testimonygboroye/tgo-flow/commit/2c6ce184cad53a2036000707083c642e16c006ac). Latest Quality Gates run [#47533566706](https://github.com/testimonygboroye/tgo-flow/actions/runs/47533566706) is still in progress; no green result is claimed yet.
+- Commented on PR #2 explaining the consolidation. PR #2 remains open and unmerged; no PR was merged and no deployment occurred.
