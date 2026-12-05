@@ -18,6 +18,16 @@ jobs:
     name: Backend tests and TypeScript build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ ping: 1 })'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: server
@@ -38,17 +48,16 @@ jobs:
         env:
           NODE_ENV: test
           PORT: 5001
-          MONGODB_URI: ${{ secrets.MONGODB_URI_TEST }}
+          MONGODB_URI: "mongodb://127.0.0.1:27017/tgo_flow_test_${{ github.run_id }}_${{ github.run_attempt }}"
           JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
           JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
           JWT_ACCESS_EXPIRES: 15m
           JWT_REFRESH_EXPIRES: 7d
           CLIENT_URL: http://localhost:5173
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           SENDER_EMAIL: testimonygboroye.dev@gmail.com
           OWNER_EMAIL: testimonygboroye.dev@gmail.com
           SENDER_NAME: TGO Flow
-        run: npm test
+        run: npm test -- --runInBand
       - name: Build backend
         run: npm run build
 
