@@ -49,8 +49,8 @@ jobs:
           NODE_ENV: test
           PORT: 5001
           MONGODB_URI: "mongodb://127.0.0.1:27017/tgo_flow_test_${{ github.run_id }}_${{ github.run_attempt }}"
-          JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
-          JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
+          JWT_ACCESS_SECRET: tgo-flow-ci-only-access-secret
+          JWT_REFRESH_SECRET: tgo-flow-ci-only-refresh-secret
           JWT_ACCESS_EXPIRES: 15m
           JWT_REFRESH_EXPIRES: 7d
           CLIENT_URL: http://localhost:5173
