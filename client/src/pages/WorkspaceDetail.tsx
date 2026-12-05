@@ -427,7 +427,7 @@ export function WorkspaceDetail() {
                         <p className="text-sm text-text-secondary">{m.user.email}</p>
                       </div>
 
-                      {canModifyThisMember ? (
+                      {canModifyThisMember && memberUserId ? (
                         <div className="flex flex-shrink-0 items-center gap-2">
                           <select
                             value={m.role}
