@@ -12,3 +12,13 @@
 - Follow-up Backend Tests run 46016518508 passed the test suite and build check on `2cd2dde5b88b49ebe64a816d1a0172cf434c1e84`; PR #2 remains open and unmerged.
 
 - Rechecked the final PR #2 head `aa5f1290940041acd824a280c84a0bf552c703b6`; Backend Tests run 46016939734 passed.
+
+## 2026-12-05
+
+- Inspected main 3c5bda54, README, architecture ADRs, package scripts/lockfiles, open PRs/issues, workspace/member implementation and CI.
+- PR #2: isolated the backend integration tests on a disposable MongoDB 7 service with a per-run database; removed shared DB and production JWT/Brevo secret references; added a missing-user-ID guard for workspace member actions. Latest head 4c51e06 passed Quality Gates #47535223992 (backend tests/build, frontend tests/lint/build).
+- PR #3: switched CI JWT signing to non-production test keys. Head 6f4b4d9 passed Quality Gates #47535033494.
+- PR #1 task-move actor attribution remains open; prior run #45851672675 passed on its earlier head.
+- Frontend npm ci reported 25 advisories (11 moderate, 13 high, 1 critical); package-level details remain to be collected. No blind dependency upgrade performed.
+- PR #2/#3 both touch the same workflow and require branch reconciliation before merge. No merge/deploy.
+- Dated report: docs/engineering/continuation-2026-12-05.md.
