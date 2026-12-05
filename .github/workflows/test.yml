@@ -1,4 +1,4 @@
-name: Backend Tests
+name: TGO Flow Quality Gates
 
 on:
   push:
@@ -6,42 +6,85 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: tgo-flow-quality-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  backend:
+    name: Backend tests and TypeScript build
     runs-on: ubuntu-latest
-
+    timeout-minutes: 20
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ ping: 1 })'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: server
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
-
+        with:
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-          cache: 'npm'
+          cache: npm
           cache-dependency-path: server/package-lock.json
-
-      - name: Install dependencies
-        working-directory: server
-        run: npm install --include=dev
-
-      - name: Run tests
-        working-directory: server
+      - name: Install locked dependencies
+        run: npm ci --include=dev
+      - name: Run backend tests
         env:
           NODE_ENV: test
           PORT: 5001
-          MONGODB_URI: ${{ secrets.MONGODB_URI_TEST }}
-          JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
-          JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
+          MONGODB_URI: "mongodb://127.0.0.1:27017/tgo_flow_test_${{ github.run_id }}_${{ github.run_attempt }}"
+          JWT_ACCESS_SECRET: tgo-flow-ci-only-access-secret
+          JWT_REFRESH_SECRET: tgo-flow-ci-only-refresh-secret
           JWT_ACCESS_EXPIRES: 15m
           JWT_REFRESH_EXPIRES: 7d
           CLIENT_URL: http://localhost:5173
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_API_KEY: test-brevo-key-not-used # Required by config validation; email service is mocked in tests.
           SENDER_EMAIL: testimonygboroye.dev@gmail.com
           OWNER_EMAIL: testimonygboroye.dev@gmail.com
           SENDER_NAME: TGO Flow
-        run: npm test
+        run: npm test -- --runInBand
+      - name: Build backend
+        run: npm run build
 
-      - name: Build check
-        working-directory: server
+  frontend:
+    name: Frontend tests, lint and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run frontend tests
+        run: npm test
+      - name: Lint frontend
+        run: npm run lint
+      - name: Build frontend
         run: npm run build
