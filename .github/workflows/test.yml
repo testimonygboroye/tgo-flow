@@ -54,9 +54,9 @@ jobs:
           JWT_ACCESS_EXPIRES: 15m
           JWT_REFRESH_EXPIRES: 7d
           CLIENT_URL: http://localhost:5173
-          BREVO_API_KEY: test-brevo-key-not-used # Required by config validation; email service is mocked in tests.
-          SENDER_EMAIL: testimonygboroye.dev@gmail.com
-          OWNER_EMAIL: testimonygboroye.dev@gmail.com
+          BREVO_API_KEY: ci-only-not-a-real-key # Required by config validation; email service is mocked in tests.
+          SENDER_EMAIL: ci@example.invalid
+          OWNER_EMAIL: ci@example.invalid
           SENDER_NAME: TGO Flow
         run: npm test -- --runInBand
       - name: Build backend
