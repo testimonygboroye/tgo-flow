@@ -22,3 +22,28 @@
 - Frontend npm ci reported 25 advisories (11 moderate, 13 high, 1 critical); package-level details remain to be collected. No blind dependency upgrade performed.
 - PR #2/#3 both touch the same workflow and require branch reconciliation before merge. No merge/deploy.
 - Dated report: docs/engineering/continuation-2026-12-05.md.
+
+## 2026-12-06 — Daily maintenance and CI hardening
+
+**Run timestamp:** 2026-12-06 15:26 Africa/Lagos  
+**Default branch:** `main` at [`3c5bda54aed2526a71bd7179ab4588ebf8147ff9`](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9)  
+**Updated review branch:** `ci/flow-frontend-quality-gates-20261127`, [PR #3](https://github.com/testimonygboroye/tgo-flow/pull/3), commit [`37130fea5ca35c9ab5720cd16a1f0874ab5fe8b9`](https://github.com/testimonygboroye/tgo-flow/commit/37130fea5ca35c9ab5720cd16a1f0874ab5fe8b9)
+
+### Implementation
+
+Updated `.github/workflows/test.yml` on PR #3. Replaced the real sender/owner email values with `ci@example.invalid` and the ambiguous fake Brevo key with `ci-only-not-a-real-key`. This prevents accidental email delivery if an email mock is ever bypassed and avoids placing a personal sender address in CI configuration. No production email configuration was changed.
+
+### Tests and build
+
+- PR #3 Quality Gates [run 47660429075](https://github.com/testimonygboroye/tgo-flow/actions/runs/47660429075): passed both jobs.
+- Backend: `npm ci --include=dev`, `npm test -- --runInBand`, `npm run build` — all passed.
+- Frontend: `npm ci`, `npm test`, `npm run lint`, `npm run build` — all passed.
+- PR #2 latest Quality Gates [run 47535503376](https://github.com/testimonygboroye/tgo-flow/actions/runs/47535503376): passed. PR #1 task-move attribution check [run 47533838832](https://github.com/testimonygboroye/tgo-flow/actions/runs/47533838832): passed.
+
+### Security, release and remaining work
+
+- CI uses a disposable MongoDB service and per-run database; CI-only JWT/Brevo values are not production credentials.
+- PR #2 and PR #3 both touch overlapping CI/frontend areas. Reconcile their branch contents before merge; neither was merged.
+- Previous dependency installation reported 25 advisories (11 moderate, 13 high, 1 critical). Package-level advisory details and compatible remediation remain outstanding; no blind dependency upgrade was made.
+- All changes are committed on review branches; PRs #1–#3 remain unmerged and undeployed. No live service or production data was changed.
+- Next: consolidate overlapping PR #2/#3 changes, capture the exact npm advisory list, and apply only compatible patches with regression checks.
