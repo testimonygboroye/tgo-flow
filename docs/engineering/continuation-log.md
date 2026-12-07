@@ -47,3 +47,28 @@ Updated `.github/workflows/test.yml` on PR #3. Replaced the real sender/owner em
 - Previous dependency installation reported 25 advisories (11 moderate, 13 high, 1 critical). Package-level advisory details and compatible remediation remain outstanding; no blind dependency upgrade was made.
 - All changes are committed on review branches; PRs #1–#3 remain unmerged and undeployed. No live service or production data was changed.
 - Next: consolidate overlapping PR #2/#3 changes, capture the exact npm advisory list, and apply only compatible patches with regression checks.
+
+
+## 7 December 2026 — portfolio maintenance run
+
+### Repository and branch
+- Main: `3c5bda54aed2526a71bd7179ab4588ebf8147ff9` — [commit](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9).
+- Review branch: `docs/engineering-status-20261127`, prior head `ff4eef5ea82e2cb41289802d8d18cda6446f342a` — [PR #2](https://github.com/testimonygboroye/tgo-flow/pull/2).
+- Open issues: none returned. Open PRs #1, #2 and #3 inspected.
+
+### Work and user-visible result
+- No additional source fix was justified. Existing PR #1 corrects task-move actor attribution; PR #2 isolates workspace integration tests from Brevo; PR #3 adds frontend quality gates and locked installs.
+- PR #2 and #3 both touch CI/workflow areas and must be reconciled before either is merged.
+
+### Tests and build
+- Main Backend Tests [run 31156810838](https://github.com/testimonygboroye/tgo-flow/actions/runs/31156810838): passed.
+- PR #2 Quality Gates [run 47661534744](https://github.com/testimonygboroye/tgo-flow/actions/runs/47661534744): passed.
+- PR #3 Quality Gates [run 47660429075](https://github.com/testimonygboroye/tgo-flow/actions/runs/47660429075): passed.
+- Backend commands: `npm ci --include=dev`, `npm test -- --runInBand`, `npm run build`. Frontend: `npm ci`, `npm test`, `npm run lint`, `npm run build`.
+
+### Security, release and next actions
+- CI uses a disposable MongoDB database and CI-only JWT/Brevo values; no production credentials are needed by these tests.
+- PRs #1–#3 remain unmerged and undeployed. No live service or production data changed.
+- Prior dependency installation reported 25 advisories (11 moderate, 13 high, 1 critical); the exact package-level advisory list remains outstanding and was not re-audited in this run. No blind upgrades were applied.
+- Next: reconcile overlapping PR #2/#3 changes, capture full npm advisories, and apply only compatible fixes.
+- Consolidated run report: [portfolio-status-2026-12-07.md](https://github.com/testimonygboroye/tgo-devstudio-prime/blob/fix/verify-vercel-render-redirect-20261205/docs/engineering/portfolio-status-2026-12-07.md).
