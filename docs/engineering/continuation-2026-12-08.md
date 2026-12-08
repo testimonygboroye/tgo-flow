@@ -17,7 +17,7 @@ No additional application source fix was justified in this run. Existing PRs rem
 - [PR #2 — isolate workspace integration tests from Brevo](https://github.com/testimonygboroye/tgo-flow/pull/2), head `dc6be2e7c840a14e3bc6c5e71f9e461b47702502`.
 - [PR #3 — frontend quality gates](https://github.com/testimonygboroye/tgo-flow/pull/3), head `37130fea5ca35c9ab5720cd16a1f0874ab5fe8b9`.
 
-The PR #2 and #3 branches both modify `.github/workflows/test.yml`. Their histories are diverged: comparing PR #3 to PR #2 reports PR #2 21 commits ahead and 25 behind. PR #2 already contains both backend and frontend quality jobs, but the branch versions differ in test database naming and workflow content. Do not merge both independently without reconciling the complete workflow and branch ancestry.
+The PR #2 and #3 branches both modify `.github/workflows/test.yml`. Their histories are diverged: comparing PR #3 to PR #2 reports PR #2 23 commits ahead and 25 behind. PR #2 already contains both backend and frontend quality jobs, but the branch versions differ in test database naming and workflow content. Do not merge both independently without reconciling the complete workflow and branch ancestry.
 
 ## Verification
 
