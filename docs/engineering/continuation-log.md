@@ -82,3 +82,9 @@ Updated `.github/workflows/test.yml` on PR #3. Replaced the real sender/owner em
 - PR #2/#3 both change `.github/workflows/test.yml` and are diverged (21 ahead/25 behind in the PR3-to-PR2 comparison). Reconcile before merging; do not merge both independently.
 - Historical dependency install reported 25 advisories (11 moderate, 13 high, 1 critical); exact package advisories were not accessible in this run. No blind upgrade, production credential or data change occurred.
 - PRs #1–#3 remain committed, unmerged and undeployed. Detailed report: [continuation-2026-12-08.md](https://github.com/testimonygboroye/tgo-flow/blob/docs/engineering-status-20261127/docs/engineering/continuation-2026-12-08.md).
+
+
+## 8 December 2026 — Flow PR overlap recheck
+
+- Updated PR #2/#3 comparison: PR #2 is 23 commits ahead and 25 behind PR #3. Both change `.github/workflows/test.yml`, the same six client application files and `server/src/tests/workspace.test.ts`; the code/workflow diffs are not identical. Keep both unmerged until a deliberate reconciliation is reviewed.
+- Detailed report updated: [continuation-2026-12-08.md](https://github.com/testimonygboroye/tgo-flow/blob/docs/engineering-status-20261127/docs/engineering/continuation-2026-12-08.md).
