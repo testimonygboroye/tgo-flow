@@ -9,3 +9,5 @@
 - PR #2 and #3 are diverged (25 ahead/27 behind) and both modify `.github/workflows/test.yml`; do not merge separately. Reconcile on one branch.
 - No new reproducible product defect justified a source change in this run. No production data, credentials or deployment were touched.
 - [Full report](continuation-2026-12-10.md).
+
+- Documentation PR #4 initially failed on main-based CI [#48565315211](https://github.com/testimonygboroye/tgo-flow/actions/runs/48565315211): real Brevo returned HTTP 401 from the GitHub runner IP and the workspace suite recorded 6 failures/18 passes. Retargeted the report-only PR to PR #2's isolated CI branch; a fresh check is pending. Do not allowlist GitHub runner IPs or use production email keys in CI.
