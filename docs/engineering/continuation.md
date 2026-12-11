@@ -1,0 +1,22 @@
+# TGO Flow — Continuation Log
+
+**Updated:** 2026-12-11 15:45 Africa/Lagos  
+**Baseline:** `main` @ [3c5bda54aed2526a71bd7179ab4588ebf8147ff9](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9)  
+**Review branch:** `docs/engineering-status-2026-12-11-stack`
+
+## Latest run
+
+- Fixed flaky external-provider dependency in workspace tests; [PR #6](https://github.com/testimonygboroye/tgo-flow/pull/6), commit [7c834a5](https://github.com/testimonygboroye/tgo-flow/commit/7c834a52b8ccf309bce2b403725d5003189b9591).
+- PR #4's prior CI run failed because Brevo returned 401 from an unrecognized runner IP. The failed invite email caused downstream membership assertions to fail.
+- PR #5 closed as superseded; PR #6 is the clean main-based review.
+- PR #6 CI passed: [48806833994](https://github.com/testimonygboroye/tgo-flow/actions/runs/48806833994); backend test and build job succeeded. No local tests/build or deployment performed.
+- No open issues reported.
+
+## Documentation branch correction
+
+
+The first docs PR #7 against legacy main was closed after its CI reran the known live-Brevo failure on a branch that did not inherit the test-isolation fix. This replacement report is stacked on the CI-passing PR #6 branch.
+
+## Continue next
+
+Verify PR #6 CI and review stacked PR ancestry. Preserve 404 non-member concealment and 403 role enforcement. Do not introduce live email calls into CI.
