@@ -2,6 +2,12 @@ import mongoose from 'mongoose';
 import request from 'supertest';
 import { buildTestApp } from './testApp';
 
+// Workspace integration tests verify invite persistence and membership rules; they must not send real email.
+jest.mock('../services/email.service', () => {
+  const actual = jest.requireActual('../services/email.service');
+  return { ...actual, sendInviteEmail: jest.fn().mockResolvedValue(undefined) };
+});
+
 const app = buildTestApp();
 
 let ownerToken: string;
