@@ -9,7 +9,7 @@
 - Fixed flaky external-provider dependency in workspace tests; [PR #6](https://github.com/testimonygboroye/tgo-flow/pull/6), commit [7c834a5](https://github.com/testimonygboroye/tgo-flow/commit/7c834a52b8ccf309bce2b403725d5003189b9591).
 - PR #4's prior CI run failed because Brevo returned 401 from an unrecognized runner IP. The failed invite email caused downstream membership assertions to fail.
 - PR #5 closed as superseded; PR #6 is the clean main-based review.
-- CI for PR #6 pending/not yet observed; no local tests, build or deployment performed.
+- PR #6 CI passed: [48806833994](https://github.com/testimonygboroye/tgo-flow/actions/runs/48806833994); backend test and build job succeeded. No local tests/build or deployment performed.
 - No open issues reported.
 
 ## Continue next
