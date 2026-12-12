@@ -20,3 +20,12 @@ The first docs PR #7 against legacy main was closed after its CI reran the known
 ## Continue next
 
 Verify PR #6 CI and review stacked PR ancestry. Preserve 404 non-member concealment and 403 role enforcement. Do not introduce live email calls into CI.
+
+
+## 2026-12-12 — workspace consistency review
+
+- Inspected main [3c5bda5](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9), README, client/server scripts, open PRs/issues, CI, workspace controller/service/access middleware and integration tests.
+- No new source change was justified. Existing PR [#6](https://github.com/testimonygboroye/tgo-flow/pull/6) isolates `sendInviteEmail` in tests while preserving real database/invite/membership assertions. Backend Tests [48806833994](https://github.com/testimonygboroye/tgo-flow/actions/runs/48806833994) passed: `npm install --include=dev`, `npm test`, `npm run build` in `server`.
+- Identified follow-up reliability risks: `acceptInvite` writes membership and invite status separately; `deleteWorkspace` performs a sequential multi-collection cascade. No transaction change made without replica-set regression coverage.
+- No production data, credentials, roles, merge or deployment changed. PR #6 and report PR #8 remain open/unmerged/undeployed.
+- Dated report: [runs/2026-12-12.md](runs/2026-12-12.md).
