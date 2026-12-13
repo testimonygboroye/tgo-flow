@@ -29,3 +29,13 @@ Verify PR #6 CI and review stacked PR ancestry. Preserve 404 non-member concealm
 - Identified follow-up reliability risks: `acceptInvite` writes membership and invite status separately; `deleteWorkspace` performs a sequential multi-collection cascade. No transaction change made without replica-set regression coverage.
 - No production data, credentials, roles, merge or deployment changed. PR #6 and report PR #8 remain open/unmerged/undeployed.
 - Dated report: [runs/2026-12-12.md](runs/2026-12-12.md).
+
+
+## 2026-12-13 — atomic invitation acceptance
+
+- Inspected main [3c5bda5](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9), README/architecture, scripts, CI, open PRs/issues, invite/membership models, workspace service and integration tests.
+- Found and fixed the concurrent invite-acceptance write race. Membership creation and invite acceptance now share a MongoDB transaction; duplicate-key races map to 409. Added a real concurrent acceptance integration test. Existing Brevo test isolation remains in place.
+- Code commits: [c269ddc](https://github.com/testimonygboroye/tgo-flow/commit/c269ddc785d799444703e26434f9bf3bd18a4871), [b1fd5c1](https://github.com/testimonygboroye/tgo-flow/commit/b1fd5c13bef285c7a2422a54e8cbf133d74a9b97), [f54833d](https://github.com/testimonygboroye/tgo-flow/commit/f54833d6485babab4a4f2c28ab82cc17af17240c). PR [#6](https://github.com/testimonygboroye/tgo-flow/pull/6) is open/unmerged.
+- Intermediate CI [49119738879](https://github.com/testimonygboroye/tgo-flow/actions/runs/49119738879) exposed TS2339 because TypeScript could not narrow an outer variable assigned inside the transaction callback. Corrected by returning the workspace ID from `withTransaction`; fresh CI for [f54833d](https://github.com/testimonygboroye/tgo-flow/commit/f54833d6485babab4a4f2c28ab82cc17af17240c) is pending.
+- The failed intermediate CI install reported 37 advisories (25 moderate, 7 high, 5 critical); no blind upgrades were made. No production data, credentials, migration, merge or deployment changed.
+- Dated report: [runs/2026-12-13.md](runs/2026-12-13.md).
