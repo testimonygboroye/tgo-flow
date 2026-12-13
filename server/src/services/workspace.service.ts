@@ -127,10 +127,10 @@ export async function acceptInvite(rawToken: string, userId: string) {
   }
 
   const session = await mongoose.startSession();
-  let acceptedWorkspaceId: Types.ObjectId | null = null;
+  let acceptedWorkspaceId: Types.ObjectId | undefined;
 
   try {
-    await session.withTransaction(async () => {
+    acceptedWorkspaceId = await session.withTransaction(async () => {
       const invite = await Invite.findOne({
         _id: invitePreview._id,
         tokenHash,
@@ -176,7 +176,7 @@ export async function acceptInvite(rawToken: string, userId: string) {
         throw new AppError('This invite is no longer available', 409);
       }
 
-      acceptedWorkspaceId = invite.workspace;
+      return invite.workspace;
     });
   } catch (error) {
     if (isDuplicateKeyError(error)) {
