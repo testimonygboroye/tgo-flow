@@ -39,3 +39,6 @@ Verify PR #6 CI and review stacked PR ancestry. Preserve 404 non-member concealm
 - Intermediate CI [49119738879](https://github.com/testimonygboroye/tgo-flow/actions/runs/49119738879) exposed TS2339 because TypeScript could not narrow an outer variable assigned inside the transaction callback. Corrected by returning the workspace ID from `withTransaction`; fresh CI for [f54833d](https://github.com/testimonygboroye/tgo-flow/commit/f54833d6485babab4a4f2c28ab82cc17af17240c) is pending.
 - The failed intermediate CI install reported 37 advisories (25 moderate, 7 high, 5 critical); no blind upgrades were made. No production data, credentials, migration, merge or deployment changed.
 - Dated report: [runs/2026-12-13.md](runs/2026-12-13.md).
+
+
+- Final CI result for 13 Dec: [49119861218](https://github.com/testimonygboroye/tgo-flow/actions/runs/49119861218) passed both `npm test` and `npm run build` on [f54833d](https://github.com/testimonygboroye/tgo-flow/commit/f54833d6485babab4a4f2c28ab82cc17af17240c). The earlier TS2339 failure was corrected; no remaining CI blocker for PR #6.
