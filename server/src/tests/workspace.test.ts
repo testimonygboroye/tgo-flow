@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import request from 'supertest';
 import { buildTestApp } from './testApp';
+import { Membership } from '../models/Membership';
 
 // Workspace integration tests verify invite persistence and membership rules; they must not send real email.
 jest.mock('../services/email.service', () => {
@@ -109,6 +110,35 @@ describe('Workspace creation and permissions', () => {
     expect(res.status).toBe(403);
   });
 
+  it('returns one conflict instead of a server error when invite acceptance races', async () => {
+    const invitedUserRes = await request(app).post('/api/auth/register').send({
+      name: 'Concurrent Invite Member',
+      email: 'jest-concurrent-member@example.com',
+      password: 'TestPass123',
+    });
+    expect(invitedUserRes.status).toBe(201);
+
+    const inviteRes = await request(app)
+      .post(`/api/workspaces/${workspaceId}/invites`)
+      .set('Authorization', `Bearer ${ownerToken}`)
+      .send({ email: 'jest-concurrent-member@example.com', role: 'member' });
+    expect(inviteRes.status).toBe(201);
+
+    const accept = () => request(app)
+      .post('/api/workspaces/invites/accept')
+      .set('Authorization', `Bearer ${invitedUserRes.body.accessToken}`)
+      .send({ token: inviteRes.body.inviteToken });
+
+    const results = await Promise.all([accept(), accept()]);
+    expect(results.map((result) => result.status).sort()).toEqual([200, 409]);
+
+    const membershipCount = await Membership.countDocuments({
+      workspace: workspaceId,
+      user: invitedUserRes.body.user.id,
+    });
+    expect(membershipCount).toBe(1);
+  });
+
   it('rejects assigning a task to a user who is not a workspace member', async () => {
     const boardRes = await request(app)
       .post(`/api/workspaces/${workspaceId}/boards`)
@@ -162,7 +192,6 @@ describe('Workspace creation and permissions', () => {
   });
 
   it('prevents cross-tenant access to a board via a mismatched workspace ID in the URL', async () => {
-    // Create a second, completely separate workspace + board owned by the same owner
     const otherWorkspaceRes = await request(app)
       .post('/api/workspaces')
       .set('Authorization', `Bearer ${ownerToken}`)
@@ -175,7 +204,6 @@ describe('Workspace creation and permissions', () => {
       .send({ name: 'A Board In The Other Workspace' });
     const otherBoardId = otherBoardRes.body.board._id;
 
-    // Attempt to access the OTHER workspace's board through THIS workspace's URL
     const res = await request(app)
       .get(`/api/workspaces/${workspaceId}/boards/${otherBoardId}`)
       .set('Authorization', `Bearer ${ownerToken}`);
