@@ -37,8 +37,8 @@
 ## Status
 - Implementation: committed.
 - PR: open, draft, unmerged.
-- CI: pending at report time.
+- CI: latest code-head run #49308266118 passed; documentation-only follow-up #49308295681 queued.
 - Production: undeployed.
-- Incomplete: verify the latest CI run after commit 974357e; run #49307773042 failed at test compilation due the unsupported Jest matcher argument, not the application transaction. Earlier runs #49306428221 and #49306900769 failed because the integration suite invoked real email; run #49307241626 passed after the mock; run #49307364251 failed due overlapping runs against the shared test database. The new concurrency group is intended to prevent that interference.
+- Incomplete: wait for the documentation-only CI run #49308295681 to complete; the code head's full backend test and build run #49308266118 passed. Earlier runs #49306428221 and #49306900769 failed because the integration suite invoked real email; run #49307241626 passed after the mock; run #49307364251 failed due overlapping runs against the shared test database. The new concurrency group is intended to prevent that interference.
 - Blocker/user action: none currently; no credentials are requested.
 - Next: verify CI, then leave PR for owner review. Do not merge or deploy in this daily run.
