@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import mongoose, { Types } from 'mongoose';
-import { Workspace } from '../models/Workspace';
+import { Workspace, IWorkspace } from '../models/Workspace';
 import { Membership, MembershipRole } from '../models/Membership';
 import { Invite } from '../models/Invite';
 import { User } from '../models/User';
@@ -22,8 +22,37 @@ function isDuplicateKeyError(error: unknown): boolean {
 }
 
 export async function createWorkspace(userId: string, name: string) {
-  const workspace = await Workspace.create({ name, owner: new Types.ObjectId(userId) });
-  await Membership.create({ workspace: workspace._id, user: userId, role: 'owner' });
+  const session = await mongoose.startSession();
+  let workspace: IWorkspace | null = null;
+
+  try {
+    await session.withTransaction(async () => {
+      workspace = null;
+      const [createdWorkspace] = await Workspace.create([{
+        name,
+        owner: new Types.ObjectId(userId),
+      }], { session });
+
+      if (!createdWorkspace) {
+        throw new Error('Workspace creation returned no document.');
+      }
+
+      await Membership.create([{
+        workspace: createdWorkspace._id,
+        user: new Types.ObjectId(userId),
+        role: 'owner',
+      }], { session });
+
+      workspace = createdWorkspace;
+    });
+  } finally {
+    await session.endSession();
+  }
+
+  if (!workspace) {
+    throw new AppError('Workspace creation could not be completed', 500);
+  }
+
   await logActivity(workspace._id.toString(), userId, 'workspace_created');
   return workspace;
 }
