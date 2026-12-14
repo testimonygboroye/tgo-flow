@@ -26,8 +26,7 @@ export async function createWorkspace(userId: string, name: string) {
   let workspace: IWorkspace | null = null;
 
   try {
-    await session.withTransaction(async () => {
-      workspace = null;
+    workspace = await session.withTransaction(async () => {
       const [createdWorkspace] = await Workspace.create([{
         name,
         owner: new Types.ObjectId(userId),
@@ -43,8 +42,8 @@ export async function createWorkspace(userId: string, name: string) {
         role: 'owner',
       }], { session });
 
-      workspace = createdWorkspace;
-    });
+      return createdWorkspace;
+    }) ?? null;
   } finally {
     await session.endSession();
   }
