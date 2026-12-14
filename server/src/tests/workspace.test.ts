@@ -110,7 +110,7 @@ describe('Workspace creation and permissions', () => {
       .set('Authorization', `Bearer ${memberToken}`)
       .send({ token: inviteToken });
 
-    expect(res.status).toBe(200, JSON.stringify(res.body));
+    expect(res.status).toBe(200);
   });
 
   it('allows the member to view the workspace after joining', async () => {
