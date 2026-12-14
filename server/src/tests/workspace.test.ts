@@ -5,6 +5,12 @@ import { Membership } from '../models/Membership';
 import { Workspace } from '../models/Workspace';
 import { createWorkspace } from '../services/workspace.service';
 
+// Workspace integration tests must not depend on external Brevo delivery.
+jest.mock('../services/email.service', () => {
+  const actual = jest.requireActual('../services/email.service');
+  return { ...actual, sendInviteEmail: jest.fn().mockResolvedValue(undefined) };
+});
+
 const app = buildTestApp();
 
 let ownerToken: string;
