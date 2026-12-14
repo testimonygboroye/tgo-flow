@@ -4,7 +4,7 @@
 **Repository:** `testimonygboroye/tgo-flow`  
 **Default branch baseline:** `main` at [3c5bda54aed2526a71bd7179ab4588ebf8147ff9](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9)  
 **Review branch:** `fix/flow-workspace-create-atomicity-main-20261214`  
-**Latest review commit:** [91e1784dee4bc9754b1d41389b90092311f2c91b](https://github.com/testimonygboroye/tgo-flow/commit/91e1784dee4bc9754b1d41389b90092311f2c91b)  
+**Latest review commit:** [7d5e419bd91fd165027fea5507be024f8755b99f](https://github.com/testimonygboroye/tgo-flow/commit/7d5e419bd91fd165027fea5507be024f8755b99f)  
 **PR:** [#10 — create workspace and owner membership atomically](https://github.com/testimonygboroye/tgo-flow/pull/10)
 
 ## Repository inspection
@@ -23,7 +23,7 @@
 **User-visible result:** a failed workspace-creation operation no longer leaves an orphan workspace. Existing owner/member authorization and API responses are unchanged.
 
 ## Verification
-- GitHub Actions run [49306428221](https://github.com/testimonygboroye/tgo-flow/actions/runs/49306428221): **in progress at report time**. Dependency installation completed; integration tests and build had not yet reported a final result.
+- GitHub Actions run [49306428221](https://github.com/testimonygboroye/tgo-flow/actions/runs/49306428221): **in progress at latest check** after two earlier failures. The first failures were caused by the existing workspace integration test calling the real Brevo invite-email service; the transaction rollback test was not the reported cause. Added a test-only mock for `sendInviteEmail` in commit [7d5e419](https://github.com/testimonygboroye/tgo-flow/commit/7d5e419bd91fd165027fea5507be024f8755b99f). Latest run [49307241626](https://github.com/testimonygboroye/tgo-flow/actions/runs/49307241626) is running.
 - Workflow commands: `npm test`, then `npm run build`.
 - No local full server test/build was run in this environment.
 - The earlier stacked duplicate PR #9 was closed as superseded; it was not merged. PR #10 is based directly on main and has the correct main-targeted CI trigger.
@@ -38,6 +38,6 @@
 - PR: open, draft, unmerged.
 - CI: pending at report time.
 - Production: undeployed.
-- Incomplete: await CI result and review the transaction rollback test on the configured replica-set-capable test MongoDB.
+- Incomplete: await run #49307241626; prior runs #49306428221 and #49306900769 failed because the integration suite still invoked real email delivery. The mock has been added; verify that the new run passes before review.
 - Blocker/user action: none currently; no credentials are requested.
 - Next: verify CI, then leave PR for owner review. Do not merge or deploy in this daily run.
