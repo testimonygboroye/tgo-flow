@@ -4,7 +4,7 @@
 **Repository:** `testimonygboroye/tgo-flow`  
 **Default branch baseline:** `main` at [3c5bda54aed2526a71bd7179ab4588ebf8147ff9](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9)  
 **Review branch:** `fix/flow-workspace-create-atomicity-main-20261214`  
-**Latest review commit:** [196990480e7ddff013d3658191dda79d1c5fec82](https://github.com/testimonygboroye/tgo-flow/commit/196990480e7ddff013d3658191dda79d1c5fec82)  
+**Latest review commit:** [974357ed64778099a97c7445edf3f8b1998899f8](https://github.com/testimonygboroye/tgo-flow/commit/974357ed64778099a97c7445edf3f8b1998899f8)  
 **PR:** [#10 — create workspace and owner membership atomically](https://github.com/testimonygboroye/tgo-flow/pull/10)
 
 ## Repository inspection
@@ -39,6 +39,6 @@
 - PR: open, draft, unmerged.
 - CI: pending at report time.
 - Production: undeployed.
-- Incomplete: verify the latest CI run after commit 1969904. Earlier runs #49306428221 and #49306900769 failed because the integration suite invoked real email; run #49307241626 passed after the mock; run #49307364251 failed due overlapping runs against the shared test database. The new concurrency group is intended to prevent that interference.
+- Incomplete: verify the latest CI run after commit 974357e; run #49307773042 failed at test compilation due the unsupported Jest matcher argument, not the application transaction. Earlier runs #49306428221 and #49306900769 failed because the integration suite invoked real email; run #49307241626 passed after the mock; run #49307364251 failed due overlapping runs against the shared test database. The new concurrency group is intended to prevent that interference.
 - Blocker/user action: none currently; no credentials are requested.
 - Next: verify CI, then leave PR for owner review. Do not merge or deploy in this daily run.
