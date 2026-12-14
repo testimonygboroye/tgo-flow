@@ -1,10 +1,14 @@
 import mongoose from 'mongoose';
 import request from 'supertest';
 import { buildTestApp } from './testApp';
+import { Membership } from '../models/Membership';
+import { Workspace } from '../models/Workspace';
+import { createWorkspace } from '../services/workspace.service';
 
 const app = buildTestApp();
 
 let ownerToken: string;
+let ownerUserId: string;
 let memberToken: string;
 let workspaceId: string;
 
@@ -20,6 +24,7 @@ beforeAll(async () => {
     password: 'TestPass123',
   });
   ownerToken = ownerRes.body.accessToken;
+  ownerUserId = ownerRes.body.user.id;
 
   const memberRes = await request(app).post('/api/auth/register').send({
     name: 'Workspace Member',
@@ -40,6 +45,21 @@ afterAll(async () => {
 });
 
 describe('Workspace creation and permissions', () => {
+  it('does not leave an orphan workspace when owner membership creation fails', async () => {
+    const workspaceCountBefore = await Workspace.countDocuments();
+    const createMembership = jest.spyOn(Membership, 'create');
+    createMembership.mockRejectedValueOnce(new Error('membership write failed') as never);
+
+    try {
+      await expect(createWorkspace(ownerUserId, 'Must Roll Back'))
+        .rejects.toThrow('membership write failed');
+    } finally {
+      createMembership.mockRestore();
+    }
+
+    expect(await Workspace.countDocuments()).toBe(workspaceCountBefore);
+  });
+
   it('creates a workspace as the owner', async () => {
     const res = await request(app)
       .post('/api/workspaces')
