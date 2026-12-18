@@ -53,10 +53,10 @@ Verify PR #6 CI and review stacked PR ancestry. Preserve 404 non-member concealm
 - Backend CI commands: `npm install --include=dev`, `npm test`, `npm run build`. Client scripts were inspected but no client code changed and no client run was triggered.
 - No auth/tenant/role/data changes, migrations, merge or deployment. Dated report: [CONTINUATION_2026-12-17.md](CONTINUATION_2026-12-17.md).
 
-
 ## 2026-12-18 — Multi-project maintenance run
 
-- Report: [CONTINUATION_2026-12-18.md](CONTINUATION_2026-12-18.md)
-- Main baseline: 3c5bda54aed2526a71bd7179ab4588ebf8147ff9.
-- No new source edit; existing workspace PR [#10](https://github.com/testimonygboroye/tgo-flow/pull/10) and invitation PR [#6](https://github.com/testimonygboroye/tgo-flow/pull/6) were revalidated. Both cited backend CI runs passed; both remain unmerged.
-- No deployment or production data change.
+- Report: [runs/2026-12-18.md](runs/2026-12-18.md)
+- Main baseline: [3c5bda5](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9).
+- PR #6 invitation acceptance transaction: [CI #49119861218](https://github.com/testimonygboroye/tgo-flow/actions/runs/49119861218) passed; open/ready.
+- PR #10 workspace + owner-membership transaction: [CI #49308968654](https://github.com/testimonygboroye/tgo-flow/actions/runs/49308968654) passed; moved to ready. Review PR #6 first, then refresh/revalidate PR #10 because both update the workspace service.
+- No new application source edit, merge, deployment or production data change.
