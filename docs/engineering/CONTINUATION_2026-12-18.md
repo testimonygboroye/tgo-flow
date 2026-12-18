@@ -72,3 +72,9 @@ No additional source change was justified by this inspection. The existing atomi
 - No user data, database schema, secret, dependency or production environment was modified.
 - PR #6 and PR #10 remain committed/open/unmerged/undeployed; no merge or deployment was performed.
 - Next: review and integrate the two existing fixes in dependency order, then run the full backend/client validation and cross-tenant invitation regression suite.
+
+### Exact CI commands
+
+- npm install --include=dev
+- npm test
+- npm run build
