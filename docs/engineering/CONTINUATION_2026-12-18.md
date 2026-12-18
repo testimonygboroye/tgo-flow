@@ -49,3 +49,26 @@ The workspace transaction creates the workspace and owner membership together. A
 
 1. Review and merge PR #10 and PR #6 during the authorized release cycle after checking their current base and CI status.
 2. Continue invitation/workspace regression checks after integration.
+
+## Follow-on engineering run — 18 December 2026, 16:03 WAT
+
+### Inspection and status
+
+- Inspected README, server/client package scripts, current workspace/invitation implementation, recent main commits, open PRs, CI and engineering docs.
+- Default branch main baseline: [3c5bda54aed2526a71bd7179ab4588ebf8147ff9](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9).
+- Main Backend Tests run [#31156810838](https://github.com/testimonygboroye/tgo-flow/actions/runs/31156810838) passed.
+- Open code PRs revalidated:
+  - [PR #6](https://github.com/testimonygboroye/tgo-flow/pull/6), head [f54833d6485babab4a4f2c28ab82cc17af17240c](https://github.com/testimonygboroye/tgo-flow/commit/f54833d6485babab4a4f2c28ab82cc17af17240c), base main, mergeable.
+  - [PR #10](https://github.com/testimonygboroye/tgo-flow/pull/10), head [339b2b2fe883ddc0971a9840e99e0221c0ad3928](https://github.com/testimonygboroye/tgo-flow/commit/339b2b2fe883ddc0971a9840e99e0221c0ad3928), base main, mergeable.
+- Existing Backend Tests runs #49119861218 and #49308968654 passed for the two transaction/invitation fixes.
+
+### Implementation decision
+
+No additional source change was justified by this inspection. The existing atomic workspace creation and invitation-acceptance changes remain in their review PRs; no reproducible new defect was found in the reviewed paths. The documentation PR remains stacked on the workspace/invitation work.
+
+### Security and release state
+
+- Workspace ownership, invitation expiry/acceptance and role checks were not weakened or changed.
+- No user data, database schema, secret, dependency or production environment was modified.
+- PR #6 and PR #10 remain committed/open/unmerged/undeployed; no merge or deployment was performed.
+- Next: review and integrate the two existing fixes in dependency order, then run the full backend/client validation and cross-tenant invitation regression suite.
