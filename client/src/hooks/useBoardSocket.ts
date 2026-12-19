@@ -65,7 +65,7 @@ export function useBoardSocket(boardId: string | undefined, workspaceId: string 
     });
 
     socket.on('list:deleted', ({ listId }: { listId: string }) => {
-      queryClient.setQueryData<{ board: any; lists: List[] } | undefined>(listsKey, (old) =>
+      queryClient.setQueryData<{ board: Board; lists: List[] } | undefined>(listsKey, (old) =>
         old ? { ...old, lists: old.lists.filter((l) => l._id !== listId) } : old
       );
     });
