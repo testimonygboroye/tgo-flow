@@ -42,3 +42,8 @@ PR #6 and PR #10 both affect workspace service behavior. Review and integrate #6
 ## Next actions
 
 Continue regression review of workspace membership and invitation concurrency; revalidate PR #10 after PR #6 integration. Do not merge or deploy in daily runs.
+
+## Exact CI commands
+
+- Server: npm install --include=dev; npm test; npm run build
+- Client: npm run lint; npm run build
