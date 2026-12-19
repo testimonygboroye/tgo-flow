@@ -54,3 +54,32 @@ The earlier client lint attempts [#50501775074](https://github.com/testimonygbor
 1. Review PR #10 and its transaction/concurrency behavior.
 2. Keep backend integration runs serialized.
 3. Review the invite-acceptance work without merging in this daily run.
+
+## Follow-up run — 2026-12-19 16:12 WAT
+
+### Repository and review state
+- Main baseline: [3c5bda5](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9).
+- Review branch: `fix/flow-workspace-create-atomicity-main-20261214`; latest source/CI head: [3ae196e](https://github.com/testimonygboroye/tgo-flow/commit/3ae196e72c194b3950408a2adfd29d0ca29d075f).
+- PR [#10](https://github.com/testimonygboroye/tgo-flow/pull/10) remains open, mergeable and unmerged. No open issues were returned.
+- Rechecked README, server/client package scripts and lockfiles, recent main history, current PR diff and workflow.
+
+### Implementation
+- Updated `.github/workflows/test.yml`: backend now installs from the committed lockfile with `npm ci --no-audit --no-fund`; workflow token is explicitly limited to `contents: read`.
+- Existing workspace + owner-membership transaction and client lint fixes remain unchanged.
+- User-visible product behavior is unchanged; this improves reproducibility and least-privilege CI only.
+
+### Verification
+- [Backend Tests #50503691576](https://github.com/testimonygboroye/tgo-flow/actions/runs/50503691576): passed.
+- Backend: `npm ci --no-audit --no-fund`, `npm test` — 3 suites / 25 tests passed; `npm run build` passed.
+- Client: `npm ci --no-audit --no-fund`, `npm run lint`, `npm run build` — passed.
+- No local commands were run in this connected session.
+
+### Security, data and release
+- Transactional owner membership remains coupled to workspace creation. No authentication, invitation, tenant or role checks were weakened.
+- No production database, user data, email provider or secrets were accessed or modified.
+- PR #10 is committed but unmerged and undeployed. Render's production branch remains unchanged; no deployment was triggered.
+
+### Incomplete items and next actions
+- Review the separate invitation-acceptance dependency PR #6 in dependency order.
+- Continue testing transaction rollback and duplicate submission behavior against isolated test data.
+- Owner-review PR #10; no merge or deployment in this daily run.
