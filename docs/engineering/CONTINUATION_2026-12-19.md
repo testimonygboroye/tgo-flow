@@ -3,31 +3,36 @@
 **Run time:** 2026-12-19 15:45 WAT  
 **Default branch baseline:** [main — 3c5bda54aed2526a71bd7179ab4588ebf8147ff9](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9)  
 **Review branch:** `fix/flow-workspace-create-atomicity-main-20261214`  
-**Review head before this report:** [5a21af74f2eeadddc79601de25129ee097d603dc](https://github.com/testimonygboroye/tgo-flow/commit/5a21af74f2eeadddc79601de25129ee097d603dc)  
+**Code head before this report update:** [e4102b0318230857dabdfc60ca1bac5a7eddc4e1](https://github.com/testimonygboroye/tgo-flow/commit/e4102b0318230857dabdfc60ca1bac5a7eddc4e1)  
 **PR:** [#10 — create workspace and owner membership atomically](https://github.com/testimonygboroye/tgo-flow/pull/10)
 
 ## Inspection
 
 Maintenance-only. Reviewed README, architecture decision records, server/client package scripts, recent main commit, open PRs/issues, backend test workflow, workspace service and regression tests. No open issues were returned.
 
-## Work performed
+## Implementation
 
-PR #10 already contains the focused workspace data-integrity fix: workspace and owner membership are written in one MongoDB transaction, with a rollback regression test and a test-only invite-email mock. The backend workflow also serializes runs because its global setup clears the shared test database.
+PR #10 already contains the focused workspace data-integrity fix: workspace and owner membership are written in one MongoDB transaction, with a rollback regression test and a test-only invite-email mock. The backend workflow serializes runs because its global setup clears the shared test database.
 
-This run added a missing frontend quality gate to the existing workflow:
-- `.github/workflows/test.yml` now has a separate client job.
-- The client job runs `npm ci --no-audit --no-fund`, `npm run lint` and `npm run build` from `client/`.
-- Backend test/build behavior and its serialization rule are preserved.
+This run extended the existing workflow and corrected real frontend lint defects exposed by that new job.
 
-This is CI/quality maintenance only; no new product page, workflow or architecture was introduced.
+**Files changed in this run**
+- `.github/workflows/test.yml` — added a separate client lint and production-build job while preserving backend serialization.
+- `client/src/types/index.ts` — added the optional populated-document `_id` field to the user shape.
+- `client/src/hooks/useBoardSocket.ts` — replaced untyped board/comment socket payloads with the existing `Board` and `Comment` contracts.
+- `client/src/pages/AcceptInvite.tsx` — added the stable `navigate` callback to the redirect effect dependency list.
+- `client/src/pages/BoardPage.tsx` and `client/src/pages/WorkspaceDetail.tsx` — removed unsafe `any` casts when reading the populated member identifier.
+
+The first frontend lint run exposed five `no-explicit-any` errors and one missing hook dependency. All were corrected; the next full run passed.
 
 ## Verification
 
-Existing backend CI [#49308968654](https://github.com/testimonygboroye/tgo-flow/actions/runs/49308968654) passed on the earlier PR head:
-- `npm test` — **3 suites, 25 tests passed**.
-- `npm run build` — passed.
+Latest CI [#50502278872](https://github.com/testimonygboroye/tgo-flow/actions/runs/50502278872), on code head [e4102b03](https://github.com/testimonygboroye/tgo-flow/commit/e4102b0318230857dabdfc60ca1bac5a7eddc4e1):
+- Backend: `npm install --include=dev`, `npm test` — **3 suites / 25 tests passed**, then `npm run build` passed.
+- Client: `npm ci --no-audit --no-fund`, `npm run lint`, `npm run build` — all passed.
+- Both CI jobs completed successfully.
 
-The new client lint/build job was added in commit [5a21af74](https://github.com/testimonygboroye/tgo-flow/commit/5a21af74f2eeadddc79601de25129ee097d603dc). A fresh run for this exact head was not yet visible at report time, so the new client job is **pending verification**, not reported as passed.
+The earlier client lint attempts [#50501775074](https://github.com/testimonygboroye/tgo-flow/actions/runs/50501775074) and [#50501995622](https://github.com/testimonygboroye/tgo-flow/actions/runs/50501995622) correctly failed on the discovered typing/hook issues; those failures were fixed rather than suppressed.
 
 ## Security, privacy and data integrity
 
@@ -38,13 +43,14 @@ The new client lint/build job was added in commit [5a21af74](https://github.com/
 
 ## Status
 
-- Workflow change: committed on review branch.
+- Code and CI improvements: committed on review branch.
 - PR #10: open, mergeable, unmerged.
+- Latest CI: all backend/client checks passed.
 - Production: unchanged/undeployed.
-- Incomplete: confirm the new client lint/build job on the latest branch head; review the separate invitation-acceptance PR #6 in dependency order.
+- Incomplete: review the separate invitation-acceptance PR #6 in dependency order.
 
 ## Next actions
 
-1. Verify the new client job on head 5a21af74.
+1. Review PR #10 and its transaction/concurrency behavior.
 2. Keep backend integration runs serialized.
-3. Review PR #10 and the invite-acceptance work without merging in this daily run.
+3. Review the invite-acceptance work without merging in this daily run.
