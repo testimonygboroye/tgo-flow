@@ -3,7 +3,7 @@
 **Date/time:** 19 December 2026, 16:42–16:54 WAT  
 **Repository:** testimonygboroye/tgo-flow  
 **Main baseline:** [3c5bda5](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9)  
-**Open implementation PRs:** [#6](https://github.com/testimonygboroye/tgo-flow/pull/6), [#10](https://github.com/testimonygboroye/tgo-flow/pull/10).
+**Open implementation PRs:** [#6](https://github.com/testimonygboroye/tgo-flow/pull/6), branch fix/flow-test-email-isolation-20261211-main at [f54833d6485babab4a4f2c28ab82cc17af17240c](https://github.com/testimonygboroye/tgo-flow/commit/f54833d6485babab4a4f2c28ab82cc17af17240c); [#10](https://github.com/testimonygboroye/tgo-flow/pull/10), branch fix/flow-workspace-create-atomicity-main at [0cfae871834556665caa170f411d9fd697de3e26](https://github.com/testimonygboroye/tgo-flow/commit/0cfae871834556665caa170f411d9fd697de3e26).
 
 ## Inspection
 
