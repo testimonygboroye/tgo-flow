@@ -38,12 +38,12 @@
 
 ## Reports and continuation logs
 
-- [Prime report (hosted here because Netlify preview pushes are paused)](portfolio/prime-continuation-2026-12-20.md)
-- [Flow report](CONTINUATION_2026-12-20.md)
-- [Airmark report](https://github.com/testimonygboroye/airmark-app/blob/docs/engineering-status-2026-12-14/docs/engineering/CONTINUATION_2026-12-20.md)
-- [TruVote report](https://github.com/testimonygboroye/truvote-election-platform/blob/docs/engineering-status-2026-12-18/docs/engineering/CONTINUATION_2026-12-20.md)
-- [Inkorbit report](https://github.com/testimonygboroye/tgo-inkorbit/blob/docs/engineering-status-2026-12-11-stack/docs/engineering/CONTINUATION_2026-12-20.md)
-- [Camverse report](https://github.com/TGO-DevStudio/camverse/blob/docs/engineering-status-2026-12-14/docs/engineering/CONTINUATION_2026-12-20.md)
+- **Prime:** [dated report](portfolio/prime-continuation-2026-12-20.md) · [rolling continuation log](portfolio/prime-continuation.md) (hosted here because Prime Netlify preview pushes are paused).
+- **Flow:** [dated report](CONTINUATION_2026-12-20.md) · [rolling continuation log](continuation.md).
+- **Airmark:** [dated report](https://github.com/testimonygboroye/airmark-app/blob/docs/engineering-status-2026-12-14/docs/engineering/CONTINUATION_2026-12-20.md) · [rolling continuation log](https://github.com/testimonygboroye/airmark-app/blob/docs/engineering-status-2026-12-14/docs/engineering/continuation.md).
+- **TruVote:** [dated report](https://github.com/testimonygboroye/truvote-election-platform/blob/docs/engineering-status-2026-12-18/docs/engineering/CONTINUATION_2026-12-20.md) · [rolling continuation log](https://github.com/testimonygboroye/truvote-election-platform/blob/docs/engineering-status-2026-12-18/docs/engineering/continuation.md).
+- **Inkorbit:** [dated report](https://github.com/testimonygboroye/tgo-inkorbit/blob/docs/engineering-status-2026-12-11-stack/docs/engineering/CONTINUATION_2026-12-20.md) · [rolling continuation log](https://github.com/testimonygboroye/tgo-inkorbit/blob/docs/engineering-status-2026-12-11-stack/docs/engineering/continuation.md).
+- **Camverse:** [dated report](https://github.com/TGO-DevStudio/camverse/blob/docs/engineering-status-2026-12-14/docs/engineering/CONTINUATION_2026-12-20.md) · [rolling continuation log](https://github.com/TGO-DevStudio/camverse/blob/docs/engineering-status-2026-12-14/docs/engineering/continuation.md).
 
 ## Report branch heads
 
