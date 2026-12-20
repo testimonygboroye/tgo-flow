@@ -93,6 +93,10 @@ Each dated report contains the exact application branch, commit hashes, changed 
 - No paid services or dependencies added.
 - Code PRs remain committed, open and unmerged. New Inkorbit/Camverse CI passed within its stated scope; Inkorbit's full application build remains skipped by its missing-foundation guard.
 
+## Notification delivery
+
+A model-visible parent notification was attempted after the reports and code updates were committed. The notification action returned HTTP 404, `Action not found`, before invocation. Delivery is **unconfirmed**; no successful push/email notification is claimed. The attempt and failure are recorded here for the next run.
+
 ## Next actions
 
 Recheck the queued Inkorbit and Camverse CI; continue Phase 0 security review in Camverse and Foundation/MVP import/export acceptance in Inkorbit; review the existing PR dependency chains; keep daily work source-only and avoid deployment.
