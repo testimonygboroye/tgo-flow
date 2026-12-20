@@ -1,7 +1,7 @@
 # Cross-Project Engineering Portfolio — 2026-12-20
 
 **Run time:** 2026-12-20 15:35 WAT  
-**Repositories discovered:** 7 accessible repositories; 6 active products in scope. The remaining repository is an upstream/vendor mirror and was excluded.  
+**Repositories discovered:** 7 accessible repositories; 6 active products in scope. The remaining repository, `testimonygboroye/supabase`, is a 2.5 GB upstream/infrastructure mirror and was excluded from product maintenance.  
 **Deployment policy:** daily maintenance only. No production deployment, merge, migration or production data operation was performed.
 
 ## Executive status
@@ -44,6 +44,19 @@
 - [TruVote report](https://github.com/testimonygboroye/truvote-election-platform/blob/docs/engineering-status-2026-12-18/docs/engineering/CONTINUATION_2026-12-20.md)
 - [Inkorbit report](https://github.com/testimonygboroye/tgo-inkorbit/blob/docs/engineering-status-2026-12-11-stack/docs/engineering/CONTINUATION_2026-12-20.md)
 - [Camverse report](https://github.com/TGO-DevStudio/camverse/blob/docs/engineering-status-2026-12-14/docs/engineering/CONTINUATION_2026-12-20.md)
+
+## Report branch heads
+
+| Repository | Review branch | Latest report/log commit |
+|---|---|---|
+| Prime report hosted in Flow | `docs/engineering-status-2026-12-11-stack` | [bd0f091a](https://github.com/testimonygboroye/tgo-flow/commit/bd0f091a32b076eff6ebdd0f04d59cf90e34a121) |
+| Flow | `docs/engineering-status-2026-12-11-stack` | [bd0f091a](https://github.com/testimonygboroye/tgo-flow/commit/bd0f091a32b076eff6ebdd0f04d59cf90e34a121) |
+| Airmark | `docs/engineering-status-2026-12-14` | [761a3c2e](https://github.com/testimonygboroye/airmark-app/commit/761a3c2e8eaba91db74b94072bf9a20b3f41c3f1) |
+| TruVote | `docs/engineering-status-2026-12-18` | [345f747d](https://github.com/testimonygboroye/truvote-election-platform/commit/345f747de20894ca0ea1d29823c94e53ce8c3e64) |
+| Inkorbit | `docs/engineering-status-2026-12-11-stack` | [d14cc2d7](https://github.com/testimonygboroye/tgo-inkorbit/commit/d14cc2d7decd5d331dfc7cd723f6066bb38d2df0) |
+| Camverse | `docs/engineering-status-2026-12-14` | [ae6c01e4](https://github.com/TGO-DevStudio/camverse/commit/ae6c01e48b38f9618b8387c80915f0060bc7bd96) |
+
+Prime's own repository was not pushed this run because its Netlify integration created automatic preview deployments from prior documentation-only pushes. The Prime continuation report and log are hosted in this portfolio branch pending the owner-side Deploy Previews setting change.
 
 ## Critical blockers and owner actions
 
