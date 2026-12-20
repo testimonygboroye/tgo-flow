@@ -36,6 +36,10 @@ No additional application source edit was justified in this run.
 - No credentials or secrets were changed or exposed.
 - No migration, merge or deployment was performed.
 
+## Deployment status (read-only)
+
+Render last observed the Flow static service live at [3c5bda54](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9) on 2026-08-07 ([deploy dep-d9qob2psrm7s73bmqeq0](https://dashboard.render.com/web/srv-d9gsmh6rnols73ema2o0/deploys/dep-d9qob2psrm7s73bmqeq0)). The API service's last observed live deployment is [dep-d9o2qjjm8hqs73dbeso0](https://dashboard.render.com/web/srv-d9glsau1a83c73f1ffgg/deploys/dep-d9o2qjjm8hqs73dbeso0) from 2026-08-03 at commit [16261ca1](https://github.com/testimonygboroye/tgo-flow/commit/16261ca19cfce6d418cb51cdc92e6c7f3605a4f2); its relation to the current main head was not verified. No Render deploy was initiated by this run; PR #6/#10 remain unmerged and undeployed.
+
 ## Status
 
 - PR #10: committed, open, mergeable, unmerged, undeployed.
