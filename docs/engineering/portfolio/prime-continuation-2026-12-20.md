@@ -31,6 +31,10 @@ The connected Netlify read-only deployment listing confirmed two ready **deploy-
 
 Because Netlify automatically created preview deployments for documentation-only branch pushes, further Prime pushes are paused until automatic Deploy Previews are disabled. The connected Netlify controls available in this run expose project/deploy inspection but not the build-context setting needed to disable previews. No attempt was made to deploy, cancel or alter production settings.
 
+## Deployment status (read-only)
+
+Render's last observed Prime live deployment is [dep-dcj5ohjncjis7399ofo0](https://dashboard.render.com/web/srv-d9qiekss728c739upmqg/deploys/dep-dcj5ohjncjis7399ofo0) at main commit [6b9d0fb5](https://github.com/testimonygboroye/tgo-devstudio-prime/commit/6b9d0fb54bd01eefe74d7b3e08bd168515eca729) on 2026-12-19. Netlify's current published deployment is [6b256ee8c57d5e862b51a0e6](https://app.netlify.com/sites/5efecf4a-9e07-434d-bbe7-151aa398c60f/deploys/6b256ee8c57d5e862b51a0e6); the two ready previews listed above are not production. No production deploy was initiated by this run.
+
 ## Security and status
 
 - No credentials, user records, database data or production configuration were changed.
