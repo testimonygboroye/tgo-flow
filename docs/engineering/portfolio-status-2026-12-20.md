@@ -49,12 +49,12 @@
 
 | Repository | Review branch | Latest dated report file commit | Latest continuation log file commit |
 |---|---|---|---|
-| Prime report hosted in Flow | `docs/engineering-status-2026-12-11-stack` | [81bb50f7](https://github.com/testimonygboroye/tgo-flow/commit/81bb50f741d1e3a123fab04de35785a16eea1bcb) | [bd0f091a](https://github.com/testimonygboroye/tgo-flow/commit/bd0f091a32b076eff6ebdd0f04d59cf90e34a121) |
-| Flow | `docs/engineering-status-2026-12-11-stack` | [aaf19f69](https://github.com/testimonygboroye/tgo-flow/commit/aaf19f69c66f7ca0fca3b81a5809e51d5c2bb56e) | [f450a1c2](https://github.com/testimonygboroye/tgo-flow/commit/f450a1c2de68fa41a5522d4730c14e147f955359) |
+| Prime report hosted in Flow | `docs/engineering-status-2026-12-11-stack` | [c83895fe](https://github.com/testimonygboroye/tgo-flow/commit/c83895fe9b777aa68569b91e3dcf6ee5aca73523) | [bd0f091a](https://github.com/testimonygboroye/tgo-flow/commit/bd0f091a32b076eff6ebdd0f04d59cf90e34a121) |
+| Flow | `docs/engineering-status-2026-12-11-stack` | [d66fc35a](https://github.com/testimonygboroye/tgo-flow/commit/d66fc35ac100b660923e97dd610d202e8b1a4ed6) | [f450a1c2](https://github.com/testimonygboroye/tgo-flow/commit/f450a1c2de68fa41a5522d4730c14e147f955359) |
 | Airmark | `docs/engineering-status-2026-12-14` | [d69cf279](https://github.com/testimonygboroye/airmark-app/commit/d69cf279228752fbafb4b1e8e13079a7d4d5c941) | [dce4404b](https://github.com/testimonygboroye/airmark-app/commit/dce4404b16e60dddf5565feff77ca49a7ec03699) |
 | TruVote | `docs/engineering-status-2026-12-18` | [b35b89df](https://github.com/testimonygboroye/truvote-election-platform/commit/b35b89df62661fa670e8af5c617ed66b2363704f) | [345f747d](https://github.com/testimonygboroye/truvote-election-platform/commit/345f747de20894ca0ea1d29823c94e53ce8c3e64) |
-| Inkorbit | `docs/engineering-status-2026-12-11-stack` | [1489f008](https://github.com/testimonygboroye/tgo-inkorbit/commit/1489f0085ddbec1edba7d29f4900cf33a6f94275) | [99618ca1](https://github.com/testimonygboroye/tgo-inkorbit/commit/99618ca1033cfd806d0904a8bac44c722b13f11b) |
-| Camverse | `docs/engineering-status-2026-12-14` | [a5a017b9](https://github.com/TGO-DevStudio/camverse/commit/a5a017b98a5a543f900d56bd797923a762145ae7) | [11f1a491](https://github.com/TGO-DevStudio/camverse/commit/11f1a4915a785c203b22dd9095e04613caa3cf1c) |
+| Inkorbit | `docs/engineering-status-2026-12-11-stack` | [447e860f](https://github.com/testimonygboroye/tgo-inkorbit/commit/447e860f61c1f00c39c7ae9bc95484c27dc967a1) | [99618ca1](https://github.com/testimonygboroye/tgo-inkorbit/commit/99618ca1033cfd806d0904a8bac44c722b13f11b) |
+| Camverse | `docs/engineering-status-2026-12-14` | [292d1f1a](https://github.com/TGO-DevStudio/camverse/commit/292d1f1aca5ffae0f9d771055cb35c8870fd13f6) | [11f1a491](https://github.com/TGO-DevStudio/camverse/commit/11f1a4915a785c203b22dd9095e04613caa3cf1c) |
 
 Prime's own repository was not pushed this run because its Netlify integration created automatic preview deployments from prior documentation-only pushes. The Prime continuation report and log are hosted in this portfolio branch pending the owner-side Deploy Previews setting change.
 
