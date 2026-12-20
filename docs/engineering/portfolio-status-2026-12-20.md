@@ -58,6 +58,23 @@
 
 Prime's own repository was not pushed this run because its Netlify integration created automatic preview deployments from prior documentation-only pushes. The Prime continuation report and log are hosted in this portfolio branch pending the owner-side Deploy Previews setting change.
 
+## Last observed production deployment state (read-only)
+
+| Product/service | Last observed live deployment | Production relation |
+|---|---|---|
+| Prime / Render | [dep-dcj5ohjncjis7399ofo0](https://dashboard.render.com/web/srv-d9qiekss728c739upmqg/deploys/dep-dcj5ohjncjis7399ofo0), commit [6b9d0fb5](https://github.com/testimonygboroye/tgo-devstudio-prime/commit/6b9d0fb54bd01eefe74d7b3e08bd168515eca729), 2026-12-19 | Same as observed main baseline. |
+| Prime / Netlify | Current published [6b256ee8c57d5e862b51a0e6](https://app.netlify.com/sites/5efecf4a-9e07-434d-bbe7-151aa398c60f/deploys/6b256ee8c57d5e862b51a0e6) | Two ready deploy previews and three skipped preview records are separate; no production deploy initiated this run. |
+| Flow / Render static | [dep-d9qob2psrm7s73bmqeq0](https://dashboard.render.com/static/srv-d9gsmh6rnols73ema2o0/deploys/dep-d9qob2psrm7s73bmqeq0), commit [3c5bda54](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9), 2026-08-07 | Same as observed main baseline. |
+| Flow / Render API | [dep-d9o2qjjm8hqs73dbeso0](https://dashboard.render.com/web/srv-d9glsau1a83c73f1ffgg/deploys/dep-d9o2qjjm8hqs73dbeso0), commit [16261ca1](https://github.com/testimonygboroye/tgo-flow/commit/16261ca19cfce6d418cb51cdc92e6c7f3605a4f2), 2026-08-03 | Relation to current main/API source not verified. |
+| Airmark / Render frontend | [dep-dav663jm8hqs739fckn0](https://dashboard.render.com/static/srv-da2oi6lg1s2s73d4ukhg/deploys/dep-dav663jm8hqs739fckn0), commit [6ab49b4f](https://github.com/testimonygboroye/airmark-app/commit/6ab49b4f2bde9010851aaa5bd84240d64cff3f23), 2026-10-01 | Existing live service; PR #4/#11 not deployed. |
+| Airmark / Render backend | [dep-db6v734s728c739c40kg](https://dashboard.render.com/web/srv-da2oc5s9v7es73cn3ns0/deploys/dep-db6v734s728c739c40kg), commit [417e81d2](https://github.com/testimonygboroye/airmark-app/commit/417e81d2fb4967f80503e17f8211b113dca624d0), 2026-10-13 | Same as observed main baseline. |
+| TruVote / Render frontend | [dep-dairlemk1f9s73fbd1sg](https://dashboard.render.com/static/srv-daf8b8tg1s2s73df0dtg/deploys/dep-dairlemk1f9s73fbd1sg), commit [b74ff515](https://github.com/testimonygboroye/truvote-election-platform/commit/b74ff5150ab74f1a1a92c1b14b6072ad4d5fedc2), 2026-09-12 | Same as observed main baseline; PR #1 not deployed. |
+| TruVote / Render backend | [dep-daiqa8fqj5pc73ammgk0](https://dashboard.render.com/web/srv-daf88m740ujc73a3jps0/deploys/dep-daiqa8fqj5pc73ammgk0), commit [022db7b0](https://github.com/testimonygboroye/truvote-election-platform/commit/022db7b0b26b7de9e9ef04a92e89f1de76a5e8dd), 2026-09-12 | Existing live service; PR #1 not deployed. |
+| Inkorbit / Render static + web | [static dep-dcg1snnf3r2c73b0d170](https://dashboard.render.com/static/srv-dbt6vrs9v7es73ccm9b0/deploys/dep-dcg1snnf3r2c73b0d170) and [web dep-dcg1snnf3r2c73b0d0n0](https://dashboard.render.com/web/srv-dbt6g3uc6qcc73asd0dg/deploys/dep-dcg1snnf3r2c73b0d0n0), commit [7423dc15](https://github.com/testimonygboroye/tgo-inkorbit/commit/7423dc15104b8771bf18995b2d3a26fc83d2c50a), 2026-12-14 | Main is now [dfaed051](https://github.com/testimonygboroye/tgo-inkorbit/commit/dfaed051cb53737a32f07d0c50c3a2abc96c420b); later main and open PR changes are undeployed. |
+| Camverse / Render client + server | [client dep-dce12anlk1mc739shi3g](https://dashboard.render.com/static/srv-d9mdrgijnfac7390pq50/deploys/dep-dce12anlk1mc739shi3g) and [server dep-dce12aflk1mc739shhqg](https://dashboard.render.com/web/srv-d9m8j695efls73cmvib0/deploys/dep-dce12aflk1mc739shhqg), commit [5b1d655](https://github.com/TGO-DevStudio/camverse/commit/5b1d655bbb0f17e791dbe4b8886cab1f39d1e243), 2026-12-11 | Same as observed main baseline; PR #20/#21/#22 are unmerged and undeployed. |
+
+**This run:** no Render, Netlify, Vercel or Cloudflare deployment action was invoked. No production data or migration was changed. Airmark's Vercel project is not present in the connected Vercel team; its Render services above are visible in the user's Render workspace.
+
 ## Critical blockers and owner actions
 
 1. **Prime / Netlify:** disable automatic Deploy Previews for the `tgodevstudioprime` site before further Prime branch pushes. Two ready preview records and three skipped preview records were observed on 19 December; no production deployment was initiated by this run.
