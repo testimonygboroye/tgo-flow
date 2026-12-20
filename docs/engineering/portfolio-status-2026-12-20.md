@@ -45,16 +45,16 @@
 - **Inkorbit:** [dated report](https://github.com/testimonygboroye/tgo-inkorbit/blob/docs/engineering-status-2026-12-11-stack/docs/engineering/CONTINUATION_2026-12-20.md) · [rolling continuation log](https://github.com/testimonygboroye/tgo-inkorbit/blob/docs/engineering-status-2026-12-11-stack/docs/engineering/continuation.md).
 - **Camverse:** [dated report](https://github.com/TGO-DevStudio/camverse/blob/docs/engineering-status-2026-12-14/docs/engineering/CONTINUATION_2026-12-20.md) · [rolling continuation log](https://github.com/TGO-DevStudio/camverse/blob/docs/engineering-status-2026-12-14/docs/engineering/continuation.md).
 
-## Report branch heads
+## Report branches and exact report commits
 
-| Repository | Review branch | Latest report/log commit |
-|---|---|---|
-| Prime report hosted in Flow | `docs/engineering-status-2026-12-11-stack` | [bd0f091a](https://github.com/testimonygboroye/tgo-flow/commit/bd0f091a32b076eff6ebdd0f04d59cf90e34a121) |
-| Flow | `docs/engineering-status-2026-12-11-stack` | [bd0f091a](https://github.com/testimonygboroye/tgo-flow/commit/bd0f091a32b076eff6ebdd0f04d59cf90e34a121) |
-| Airmark | `docs/engineering-status-2026-12-14` | [761a3c2e](https://github.com/testimonygboroye/airmark-app/commit/761a3c2e8eaba91db74b94072bf9a20b3f41c3f1) |
-| TruVote | `docs/engineering-status-2026-12-18` | [345f747d](https://github.com/testimonygboroye/truvote-election-platform/commit/345f747de20894ca0ea1d29823c94e53ce8c3e64) |
-| Inkorbit | `docs/engineering-status-2026-12-11-stack` | [d14cc2d7](https://github.com/testimonygboroye/tgo-inkorbit/commit/d14cc2d7decd5d331dfc7cd723f6066bb38d2df0) |
-| Camverse | `docs/engineering-status-2026-12-14` | [ae6c01e4](https://github.com/TGO-DevStudio/camverse/commit/ae6c01e48b38f9618b8387c80915f0060bc7bd96) |
+| Repository | Review branch | Dated report commit | Continuation log commit |
+|---|---|---|---|
+| Prime report hosted in Flow | `docs/engineering-status-2026-12-11-stack` | [81bb50f7](https://github.com/testimonygboroye/tgo-flow/commit/81bb50f741d1e3a123fab04de35785a16eea1bcb) | [bd0f091a](https://github.com/testimonygboroye/tgo-flow/commit/bd0f091a32b076eff6ebdd0f04d59cf90e34a121) |
+| Flow | `docs/engineering-status-2026-12-11-stack` | [aaf19f69](https://github.com/testimonygboroye/tgo-flow/commit/aaf19f69c66f7ca0fca3b81a5809e51d5c2bb56e) | [f450a1c2](https://github.com/testimonygboroye/tgo-flow/commit/f450a1c2de68fa41a5522d4730c14e147f955359) |
+| Airmark | `docs/engineering-status-2026-12-14` | [a4945488](https://github.com/testimonygboroye/airmark-app/commit/a4945488a8e7c9c4f27e01af72b35b2588f3796a) | [761a3c2e](https://github.com/testimonygboroye/airmark-app/commit/761a3c2e8eaba91db74b94072bf9a20b3f41c3f1) |
+| TruVote | `docs/engineering-status-2026-12-18` | [b35b89df](https://github.com/testimonygboroye/truvote-election-platform/commit/b35b89df62661fa670e8af5c617ed66b2363704f) | [345f747d](https://github.com/testimonygboroye/truvote-election-platform/commit/345f747de20894ca0ea1d29823c94e53ce8c3e64) |
+| Inkorbit | `docs/engineering-status-2026-12-11-stack` | [f9371548](https://github.com/testimonygboroye/tgo-inkorbit/commit/f93715483b2e214618fbae9dbc2470ac186358f8) | [d14cc2d7](https://github.com/testimonygboroye/tgo-inkorbit/commit/d14cc2d7decd5d331dfc7cd723f6066bb38d2df0) |
+| Camverse | `docs/engineering-status-2026-12-14` | [e58e03b3](https://github.com/TGO-DevStudio/camverse/commit/e58e03b38715e9fdb58ad07a3f96653b26b6746d) | [5e99431d](https://github.com/TGO-DevStudio/camverse/commit/5e99431d68ddff7c98d4c13b749dc34d6674ed5b) |
 
 Prime's own repository was not pushed this run because its Netlify integration created automatic preview deployments from prior documentation-only pushes. The Prime continuation report and log are hosted in this portfolio branch pending the owner-side Deploy Previews setting change.
 
