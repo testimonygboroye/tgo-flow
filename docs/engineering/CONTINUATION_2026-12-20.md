@@ -20,7 +20,7 @@ No additional application source edit was justified in this run.
 - PR #10 serializes backend integration tests because global setup clears the configured test database.
 - PR #10 adds client ESLint and Vite production-build quality gates and uses locked dependency installation.
 - PR #10's frontend fixes type socket payloads, correct populated member ID fallback and stabilize the invite redirect effect dependency.
-- PR #6 keeps invitation acceptance atomic and isolates test email behavior.
+- PR #6 branch `fix/flow-test-email-isolation-20261211-main`, head [f54833d6](https://github.com/testimonygboroye/tgo-flow/commit/f54833d6485babab4a4f2c28ab82cc17af17240c), base `main` [3c5bda54](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9); it keeps invitation acceptance atomic and isolates test email behavior.
 
 ## Verification
 
