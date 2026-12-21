@@ -1,6 +1,6 @@
 # TGO Flow — engineering continuation (2026-12-21)
 
-**Run window:** 2026-12-21, 15:35–15:50 WAT  
+**Run window:** 2026-12-21; run started 15:35 WAT, finalized after read-only deployment audit  
 **Repository:** testimonygboroye/tgo-flow  
 **Main baseline:** [3c5bda54aed2526a71bd7179ab4588ebf8147ff9](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9)  
 **Report branch:** docs/engineering-status-2026-12-21-run11  
@@ -46,3 +46,9 @@ Commands used by the passing PR workflow:
 - Render frontend https://tgo-flow.onrender.com is live on [3c5bda54](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9), matching main (deployed 2026-08-07).
 - Render API https://tgo-flow-api.onrender.com is live on [16261ca](https://github.com/testimonygboroye/tgo-flow/commit/16261ca19cfce6d418cb51cdc92e6c7f3605a4f2) (deployed 2026-08-03). GitHub compare to main shows eight commits, but every changed path is under client/ or README; no server/ path changed, so no backend release gap was identified.
 - Both Render services track main and have PR previews disabled. No deployment was initiated.
+
+
+### Exact deployment evidence
+- Render frontend https://tgo-flow.onrender.com — commit 3c5bda54, deployed 2026-08-07 07:13:15 UTC.
+- Render API https://tgo-flow-api.onrender.com — commit 16261ca, deployed 2026-08-03 05:55:26 UTC. The server subtree is unchanged between that commit and main.
+- No live HTTP smoke test was run in this read-only audit; CI evidence is recorded above.
