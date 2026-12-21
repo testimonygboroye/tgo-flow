@@ -1,5 +1,6 @@
 # Cross-Project Engineering Portfolio Status
 
-Latest dated report: [20 December 2026](portfolio-status-2026-12-20.md).
+Latest dated report: [21 December 2026](portfolio-status-2026-12-21.md).  
+Previous report: [20 December 2026](portfolio-status-2026-12-20.md).
 
-This portfolio is maintained on a review branch because automatic Netlify Deploy Previews on TGO DevStudio Prime must be disabled before further Prime repository pushes. The dated report links the six active products, their per-repository continuation reports, exact code heads, CI evidence, blockers and release state.
+The six active product repositories are tracked in the dated report. Prime's per-repository continuation is hosted in this portfolio because further Prime pushes can trigger Netlify Deploy Previews before the owner disables them. All code changes remain on review branches; daily runs do not merge or deploy.
