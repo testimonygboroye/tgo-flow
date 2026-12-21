@@ -105,3 +105,12 @@ A brief attempt to extend the stacked PR's test script was reverted because it c
 ## Airmark source-branch commit accounting
 
 The only source-branch trial this run was [cbca0f60](https://github.com/testimonygboroye/airmark-app/commit/cbca0f6037465c4b421790adb74e4424dd81721f), which temporarily added the team-deletion test to the isolated test script. It was reverted by [233f59dc](https://github.com/testimonygboroye/airmark-app/commit/233f59dcf7242563f04e4bd1993420dc79d262df) to preserve the stacked PR #1 base. The final package file content is restored; the PR is currently mergeable, but the team-deletion test remains unexecuted by CI.
+
+## Dated report links
+
+- [Prime continuation and Netlify route audit](portfolio/prime-continuation-2026-12-21.md) — report commit [8823f828](https://github.com/testimonygboroye/tgo-flow/commit/8823f828e405d73a370004885e345431a8588fbe).
+- [Flow continuation](CONTINUATION_2026-12-21.md) — report commit [9b57a424](https://github.com/testimonygboroye/tgo-flow/commit/9b57a4242b7afd524a2d4293058b721efad73430).
+- [Airmark continuation](https://github.com/testimonygboroye/airmark-app/blob/docs/engineering-status-2026-12-14/docs/engineering/CONTINUATION_2026-12-21.md) — report commit [9ae22b56](https://github.com/testimonygboroye/airmark-app/commit/9ae22b56d064d375ee4ef8ad6e9c69233bcee5b5).
+- [TruVote continuation](https://github.com/testimonygboroye/truvote-election-platform/blob/docs/engineering-status-2026-12-18/docs/engineering/CONTINUATION_2026-12-21.md) — report commit [9589634e](https://github.com/testimonygboroye/truvote-election-platform/commit/9589634e041f2a3642024b2e4333f462fabd1e55).
+- [Inkorbit continuation](https://github.com/testimonygboroye/tgo-inkorbit/blob/docs/engineering-status-2026-12-11-stack/docs/engineering/CONTINUATION_2026-12-21.md) — report commit [7dc7dae9](https://github.com/testimonygboroye/tgo-inkorbit/commit/7dc7dae980157ca6c9c6ff01a33cec21c7761285).
+- [Camverse continuation](https://github.com/TGO-DevStudio/camverse/blob/docs/engineering-status-2026-12-14/docs/engineering/CONTINUATION_2026-12-21.md) — report commit [037935e0](https://github.com/TGO-DevStudio/camverse/commit/037935e0055ceb028fbebccd1a601f87aafd0a2a).
