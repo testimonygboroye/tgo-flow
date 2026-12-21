@@ -101,3 +101,7 @@ A brief attempt to extend the stacked PR's test script was reverted because it c
 - Merged but undeployed: Prime's current main route fix is not present on the older Netlify production commit.
 - Deployed: only the production baselines listed above.
 - New merges/deployments: none.
+
+## Airmark source-branch commit accounting
+
+The only source-branch trial this run was [cbca0f60](https://github.com/testimonygboroye/airmark-app/commit/cbca0f6037465c4b421790adb74e4424dd81721f), which temporarily added the team-deletion test to the isolated test script. It was reverted by [233f59dc](https://github.com/testimonygboroye/airmark-app/commit/233f59dcf7242563f04e4bd1993420dc79d262df) to preserve the stacked PR #1 base. The final package file content is restored; the PR is currently mergeable, but the team-deletion test remains unexecuted by CI.
