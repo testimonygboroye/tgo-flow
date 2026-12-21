@@ -40,3 +40,9 @@ Commands used by the passing PR workflow:
 - Incomplete: broader dependency and integration review remains; PR #10 still needs normal human review before merge.
 - Blocker/user action: none for this run.
 - Next: continue regression checks on workspace and invite flows; preserve the ARM-compatible build override.
+
+
+## Deployment-state audit (read-only)
+- Render frontend https://tgo-flow.onrender.com is live on [3c5bda54](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9), matching main (deployed 2026-08-07).
+- Render API https://tgo-flow-api.onrender.com is live on [16261ca](https://github.com/testimonygboroye/tgo-flow/commit/16261ca19cfce6d418cb51cdc92e6c7f3605a4f2) (deployed 2026-08-03). GitHub compare to main shows eight commits, but every changed path is under client/ or README; no server/ path changed, so no backend release gap was identified.
+- Both Render services track main and have PR previews disabled. No deployment was initiated.
