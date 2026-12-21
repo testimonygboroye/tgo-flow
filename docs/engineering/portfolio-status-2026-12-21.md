@@ -122,3 +122,7 @@ The first broad test-script trial failed because it included integration suites 
 ## Airmark final CI result
 
 The safe backend test runner is now verified on all three stacked Airmark PR branches: PR #1 [CI #50821372591](https://github.com/testimonygboroye/airmark-app/actions/runs/50821372591) passed 1 suite / 6 tests; PR #4 [CI #50821375126](https://github.com/testimonygboroye/airmark-app/actions/runs/50821375126) passed 3 suites / 28 tests; PR #11 [CI #50821382019](https://github.com/testimonygboroye/airmark-app/actions/runs/50821382019) passed 2 suites / 10 tests, including `teamDeletion.test.ts`. The test-execution gap is closed. The separate concurrent invite acceptance/deletion race remains a blocker.
+
+## Notification delivery attempt
+
+A model-visible parent notification was attempted after report publication. The notification action returned HTTP 404 `Action not found` before invocation; delivery is unconfirmed. No phone push or parent wake-up is claimed. The failure is recorded here for the next run.
