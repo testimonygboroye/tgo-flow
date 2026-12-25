@@ -1,6 +1,7 @@
 import crypto from 'crypto';
-import { Types } from 'mongoose';
+import mongoose, { Types } from 'mongoose';
 import { Workspace } from '../models/Workspace';
+import type { IWorkspace } from '../models/Workspace';
 import { Membership, MembershipRole } from '../models/Membership';
 import { Invite } from '../models/Invite';
 import { User } from '../models/User';
@@ -17,9 +18,41 @@ import { logActivity } from './activity.service';
 
 const INVITE_EXPIRY_MS = 7 * 24 * 60 * 60 * 1000;
 
+function isDuplicateKeyError(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && 'code' in error && error.code === 11000;
+}
+
 export async function createWorkspace(userId: string, name: string) {
-  const workspace = await Workspace.create({ name, owner: new Types.ObjectId(userId) });
-  await Membership.create({ workspace: workspace._id, user: userId, role: 'owner' });
+  const session = await mongoose.startSession();
+  let workspace: IWorkspace | null = null;
+
+  try {
+    workspace = await session.withTransaction(async () => {
+      const [createdWorkspace] = await Workspace.create([{
+        name,
+        owner: new Types.ObjectId(userId),
+      }], { session });
+
+      if (!createdWorkspace) {
+        throw new Error('Workspace creation returned no document.');
+      }
+
+      await Membership.create([{
+        workspace: createdWorkspace._id,
+        user: new Types.ObjectId(userId),
+        role: 'owner',
+      }], { session });
+
+      return createdWorkspace;
+    }) ?? null;
+  } finally {
+    await session.endSession();
+  }
+
+  if (!workspace) {
+    throw new AppError('Workspace creation could not be completed', 500);
+  }
+
   await logActivity(workspace._id.toString(), userId, 'workspace_created');
   return workspace;
 }
@@ -106,41 +139,92 @@ export async function inviteMember(
 
 export async function acceptInvite(rawToken: string, userId: string) {
   const tokenHash = sha256(rawToken);
-  const invite = await Invite.findOne({ tokenHash, status: 'pending' });
+  const invitePreview = await Invite.findOne({ tokenHash }).select('_id status expiresAt').lean();
 
-  if (!invite) {
+  if (!invitePreview || invitePreview.status === 'revoked') {
     throw new AppError('Invalid or expired invite', 400);
   }
-
-  if (invite.expiresAt.getTime() < Date.now()) {
-    invite.status = 'revoked';
-    await invite.save();
+  if (invitePreview.status === 'accepted') {
+    throw new AppError('This invite has already been accepted', 409);
+  }
+  if (invitePreview.expiresAt.getTime() < Date.now()) {
+    await Invite.updateOne(
+      { _id: invitePreview._id, status: 'pending' },
+      { $set: { status: 'revoked' } }
+    );
     throw new AppError('This invite has expired', 400);
   }
 
-  const user = await User.findById(userId);
-  if (!user) {
-    throw new AppError('User not found', 404);
+  const session = await mongoose.startSession();
+  let acceptedWorkspaceId: Types.ObjectId | undefined;
+
+  try {
+    acceptedWorkspaceId = await session.withTransaction(async () => {
+      const invite = await Invite.findOne({
+        _id: invitePreview._id,
+        tokenHash,
+        status: 'pending',
+        expiresAt: { $gt: new Date() },
+      }).session(session);
+
+      if (!invite) {
+        throw new AppError('This invite is no longer available', 409);
+      }
+
+      const user = await User.findById(userId).session(session);
+      if (!user) {
+        throw new AppError('User not found', 404);
+      }
+
+      if (user.email !== invite.email) {
+        throw new AppError('This invite was sent to a different email address', 403);
+      }
+
+      const existingMembership = await Membership.findOne({
+        workspace: invite.workspace,
+        user: userId,
+      }).session(session);
+
+      if (existingMembership) {
+        throw new AppError('You are already a member of this workspace', 409);
+      }
+
+      await Membership.create([{
+        workspace: invite.workspace,
+        user: userId,
+        role: invite.role,
+      }], { session });
+
+      const accepted = await Invite.updateOne(
+        { _id: invite._id, status: 'pending' },
+        { $set: { status: 'accepted' } },
+        { session }
+      );
+
+      if (accepted.modifiedCount !== 1) {
+        throw new AppError('This invite is no longer available', 409);
+      }
+
+      return invite.workspace;
+    });
+  } catch (error) {
+    if (isDuplicateKeyError(error)) {
+      throw new AppError('You are already a member of this workspace', 409);
+    }
+    throw error;
+  } finally {
+    await session.endSession();
   }
 
-  if (user.email !== invite.email) {
-    throw new AppError('This invite was sent to a different email address', 403);
+  if (!acceptedWorkspaceId) {
+    throw new AppError('This invite is no longer available', 409);
   }
 
-  const existingMembership = await Membership.findOne({ workspace: invite.workspace, user: userId });
-  if (existingMembership) {
-    invite.status = 'accepted';
-    await invite.save();
-    throw new AppError('You are already a member of this workspace', 409);
+  await logActivity(acceptedWorkspaceId.toString(), userId, 'member_joined');
+  const workspace = await Workspace.findById(acceptedWorkspaceId);
+  if (!workspace) {
+    throw new AppError('Workspace no longer exists', 404);
   }
-
-  await Membership.create({ workspace: invite.workspace, user: userId, role: invite.role });
-  invite.status = 'accepted';
-  await invite.save();
-
-  await logActivity(invite.workspace.toString(), userId, 'member_joined');
-
-  const workspace = await Workspace.findById(invite.workspace);
   return workspace;
 }
 

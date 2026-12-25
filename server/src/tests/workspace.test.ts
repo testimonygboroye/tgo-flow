@@ -1,10 +1,20 @@
 import mongoose from 'mongoose';
 import request from 'supertest';
 import { buildTestApp } from './testApp';
+import { Membership } from '../models/Membership';
+import { Workspace } from '../models/Workspace';
+import { createWorkspace } from '../services/workspace.service';
+
+// Workspace integration tests must not depend on external Brevo delivery.
+jest.mock('../services/email.service', () => {
+  const actual = jest.requireActual('../services/email.service');
+  return { ...actual, sendInviteEmail: jest.fn().mockResolvedValue(undefined) };
+});
 
 const app = buildTestApp();
 
 let ownerToken: string;
+let ownerUserId: string;
 let memberToken: string;
 let workspaceId: string;
 
@@ -20,6 +30,7 @@ beforeAll(async () => {
     password: 'TestPass123',
   });
   ownerToken = ownerRes.body.accessToken;
+  ownerUserId = ownerRes.body.user.id;
 
   const memberRes = await request(app).post('/api/auth/register').send({
     name: 'Workspace Member',
@@ -40,6 +51,21 @@ afterAll(async () => {
 });
 
 describe('Workspace creation and permissions', () => {
+  it('does not leave an orphan workspace when owner membership creation fails', async () => {
+    const workspaceCountBefore = await Workspace.countDocuments();
+    const createMembership = jest.spyOn(Membership, 'create');
+    createMembership.mockRejectedValueOnce(new Error('membership write failed') as never);
+
+    try {
+      await expect(createWorkspace(ownerUserId, 'Must Roll Back'))
+        .rejects.toThrow('membership write failed');
+    } finally {
+      createMembership.mockRestore();
+    }
+
+    expect(await Workspace.countDocuments()).toBe(workspaceCountBefore);
+  });
+
   it('creates a workspace as the owner', async () => {
     const res = await request(app)
       .post('/api/workspaces')
@@ -101,6 +127,35 @@ describe('Workspace creation and permissions', () => {
       .set('Authorization', `Bearer ${memberToken}`)
       .send({ email: 'someone-else@example.com', role: 'member' });
     expect(res.status).toBe(403);
+  });
+
+  it('returns one conflict instead of a server error when invite acceptance races', async () => {
+    const invitedUserRes = await request(app).post('/api/auth/register').send({
+      name: 'Concurrent Invite Member',
+      email: 'jest-concurrent-member@example.com',
+      password: 'TestPass123',
+    });
+    expect(invitedUserRes.status).toBe(201);
+
+    const inviteRes = await request(app)
+      .post(`/api/workspaces/${workspaceId}/invites`)
+      .set('Authorization', `Bearer ${ownerToken}`)
+      .send({ email: 'jest-concurrent-member@example.com', role: 'member' });
+    expect(inviteRes.status).toBe(201);
+
+    const accept = () => request(app)
+      .post('/api/workspaces/invites/accept')
+      .set('Authorization', `Bearer ${invitedUserRes.body.accessToken}`)
+      .send({ token: inviteRes.body.inviteToken });
+
+    const results = await Promise.all([accept(), accept()]);
+    expect(results.map((result) => result.status).sort()).toEqual([200, 409]);
+
+    const membershipCount = await Membership.countDocuments({
+      workspace: workspaceId,
+      user: invitedUserRes.body.user.id,
+    });
+    expect(membershipCount).toBe(1);
   });
 
   it('rejects assigning a task to a user who is not a workspace member', async () => {
