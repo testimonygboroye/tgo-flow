@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import mongoose, { Types } from 'mongoose';
 import { Workspace } from '../models/Workspace';
+import type { IWorkspace } from '../models/Workspace';
 import { Membership, MembershipRole } from '../models/Membership';
 import { Invite } from '../models/Invite';
 import { User } from '../models/User';
