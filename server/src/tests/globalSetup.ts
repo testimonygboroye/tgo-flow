@@ -1,6 +1,7 @@
 import path from 'path';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
+import { assertSafeTestDatabaseTarget } from './testDatabaseSafety';
 
 async function clearAllCollections() {
   const collections = await mongoose.connection.db?.listCollections().toArray();
@@ -12,7 +13,13 @@ async function clearAllCollections() {
 
 export default async function globalSetup() {
   dotenv.config({ path: path.resolve(__dirname, '../../.env.test') });
-  await mongoose.connect(process.env.MONGODB_URI as string);
-  await clearAllCollections();
-  await mongoose.disconnect();
+  const uri = process.env.MONGODB_URI;
+  assertSafeTestDatabaseTarget(uri);
+
+  await mongoose.connect(uri as string);
+  try {
+    await clearAllCollections();
+  } finally {
+    await mongoose.disconnect();
+  }
 }

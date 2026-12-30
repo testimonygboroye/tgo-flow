@@ -65,6 +65,10 @@ npm install
 npm run dev
 ```
 
+## Test database safety
+
+The backend Jest setup clears all collections before and after the integration suite. It refuses to connect or clear collections unless `NODE_ENV=test`, `ALLOW_TEST_DB_CLEANUP=true` is explicitly set, and the MongoDB database name contains a separate `test` segment (for example, `tgo_flow_test`). Set the opt-in only in `server/.env.test` or the dedicated GitHub Actions test step. Never point the suite at a production or shared application database. Global teardown owns cleanup; individual suites must not clear the database while other Jest suites may still be running.
+
 ## Deployment
 
 Both services deploy automatically from `main` via Render:
