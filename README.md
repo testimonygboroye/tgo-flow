@@ -40,7 +40,6 @@ See [`docs/architecture-decisions.md`](docs/architecture-decisions.md) for speci
 ## Project structure
 
 ```
-
 tgo-flow/
 ├── client/          React frontend (Vite)
 ├── server/          Express API backend
@@ -64,6 +63,16 @@ cd client
 npm install
 npm run dev
 ```
+
+## Test database safety
+
+The backend Jest setup clears all collections before and after the integration suite. It now refuses to connect or clear collections unless all three safeguards hold:
+
+- `NODE_ENV=test`
+- `ALLOW_TEST_DB_CLEANUP=true` is explicitly set in the test-only environment
+- The MongoDB database name contains a separate `test` segment (for example, `tgo_flow_test`)
+
+Set the opt-in only in `server/.env.test` or the dedicated GitHub Actions test step. Never point this suite at a production or shared application database. The test suite owns collection cleanup centrally; individual suites must not clear the database while other suites may still be running.
 
 ## Deployment
 
