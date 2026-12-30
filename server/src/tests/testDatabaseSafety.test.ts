@@ -13,7 +13,7 @@ describe('test database cleanup safety', () => {
   });
 
   it('requires explicit cleanup opt-in', () => {
-    expect(() => assertSafeTestDatabaseTarget(safeUri, 'test', undefined))
+    expect(() => assertSafeTestDatabaseTarget(safeUri, 'test', ''))
       .toThrow('ALLOW_TEST_DB_CLEANUP=true');
   });
 
