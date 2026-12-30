@@ -4,6 +4,7 @@ import { buildTestApp } from './testApp';
 import { Membership } from '../models/Membership';
 import { Workspace } from '../models/Workspace';
 import { createWorkspace } from '../services/workspace.service';
+import { assertSafeTestDatabaseTarget } from './testDatabaseSafety';
 
 // Workspace integration tests must not depend on external Brevo delivery.
 jest.mock('../services/email.service', () => {
@@ -19,6 +20,7 @@ let memberToken: string;
 let workspaceId: string;
 
 beforeAll(async () => {
+  assertSafeTestDatabaseTarget(process.env.MONGODB_URI);
   await mongoose.connect(process.env.MONGODB_URI as string, {
     serverSelectionTimeoutMS: 30000,
     socketTimeoutMS: 45000,
@@ -41,12 +43,7 @@ beforeAll(async () => {
 }, 60000);
 
 afterAll(async () => {
-  const collections = await mongoose.connection.db?.listCollections().toArray();
-  if (collections) {
-    for (const { name } of collections) {
-      await mongoose.connection.db?.collection(name).deleteMany({});
-    }
-  }
+  // Global teardown owns collection cleanup; per-suite cleanup can race other Jest suites.
   await mongoose.disconnect();
 });
 
