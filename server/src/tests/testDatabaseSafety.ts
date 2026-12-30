@@ -33,7 +33,8 @@ export function assertSafeTestDatabaseTarget(
 
   let databaseName: string;
   try {
-    databaseName = decodeURIComponent(parsed.pathname.replace(/^\\/+/, ''));
+    const pathname = parsed.pathname.startsWith('/') ? parsed.pathname.slice(1) : parsed.pathname;
+    databaseName = decodeURIComponent(pathname);
   } catch {
     throw new Error('Refusing destructive test database cleanup: database name is invalid.');
   }
