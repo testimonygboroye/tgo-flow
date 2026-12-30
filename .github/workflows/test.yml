@@ -38,6 +38,7 @@ jobs:
         working-directory: server
         env:
           NODE_ENV: test
+          ALLOW_TEST_DB_CLEANUP: 'true'
           PORT: 5001
           MONGODB_URI: ${{ secrets.MONGODB_URI_TEST }}
           JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
