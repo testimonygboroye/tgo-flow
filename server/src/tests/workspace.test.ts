@@ -4,6 +4,7 @@ import { buildTestApp } from './testApp';
 import { Membership } from '../models/Membership';
 import { Workspace } from '../models/Workspace';
 import { createWorkspace } from '../services/workspace.service';
+import { assertSafeTestDatabaseTarget } from './testDatabaseSafety';
 
 // Workspace integration tests must not depend on external Brevo delivery.
 jest.mock('../services/email.service', () => {
@@ -19,6 +20,7 @@ let memberToken: string;
 let workspaceId: string;
 
 beforeAll(async () => {
+  assertSafeTestDatabaseTarget(process.env.MONGODB_URI);
   await mongoose.connect(process.env.MONGODB_URI as string, {
     serverSelectionTimeoutMS: 30000,
     socketTimeoutMS: 45000,
@@ -41,12 +43,7 @@ beforeAll(async () => {
 }, 60000);
 
 afterAll(async () => {
-  const collections = await mongoose.connection.db?.listCollections().toArray();
-  if (collections) {
-    for (const { name } of collections) {
-      await mongoose.connection.db?.collection(name).deleteMany({});
-    }
-  }
+  // Global teardown owns collection cleanup; per-suite cleanup can race other Jest suites.
   await mongoose.disconnect();
 });
 
@@ -163,6 +160,7 @@ describe('Workspace creation and permissions', () => {
       .post(`/api/workspaces/${workspaceId}/boards`)
       .set('Authorization', `Bearer ${ownerToken}`)
       .send({ name: 'Assignee Validation Board' });
+
     const listId = boardRes.body.lists[0]._id;
     const boardId = boardRes.body.board._id;
 
@@ -211,7 +209,6 @@ describe('Workspace creation and permissions', () => {
   });
 
   it('prevents cross-tenant access to a board via a mismatched workspace ID in the URL', async () => {
-    // Create a second, completely separate workspace + board owned by the same owner
     const otherWorkspaceRes = await request(app)
       .post('/api/workspaces')
       .set('Authorization', `Bearer ${ownerToken}`)
@@ -222,9 +219,8 @@ describe('Workspace creation and permissions', () => {
       .post(`/api/workspaces/${otherWorkspaceId}/boards`)
       .set('Authorization', `Bearer ${ownerToken}`)
       .send({ name: 'A Board In The Other Workspace' });
-    const otherBoardId = otherBoardRes.body.board._id;
 
-    // Attempt to access the OTHER workspace's board through THIS workspace's URL
+    const otherBoardId = otherBoardRes.body.board._id;
     const res = await request(app)
       .get(`/api/workspaces/${workspaceId}/boards/${otherBoardId}`)
       .set('Authorization', `Bearer ${ownerToken}`);
