@@ -24,3 +24,10 @@
 - No new application-code defect was confirmed; no code was changed. PR #6/#10/#11 overlap still needs maintainer reconciliation before merge.
 - Dated report: [2026-12-31 run 11](https://github.com/testimonygboroye/tgo-flow/blob/docs/engineering-status-2026-12-29-run11/docs/engineering/runs/2026-12-31-run11.md).
 - No merge, deployment, migration or production-data change.
+
+
+## Documentation-branch CI failure and existing test-isolation fix — 31 December 2026
+
+The documentation PR branch's Backend Tests run [#52982070282](https://github.com/testimonygboroye/tgo-flow/actions/runs/52982070282) failed in src/tests/workspace.test.ts: the test attempted a real Brevo request and received HTTP 401 because the GitHub runner IP was not allowlisted. Frontend lint/production build and backend production build passed; backend tests failed (1 suite, 6 tests) and the build step was skipped. This is a test-isolation defect, not a workspace authorization failure.
+
+The existing [PR #2](https://github.com/testimonygboroye/tgo-flow/pull/2) already contains the corrective test harness: it mocks the Brevo email functions, uses CI-only values/ci@example.invalid addresses and a disposable per-run MongoDB service. Its previous final Quality Gates run [#47535223992](https://github.com/testimonygboroye/tgo-flow/actions/runs/47535223992) passed backend tests/build and frontend tests/lint/build. PR #2 remains open/unmerged; the docs PR #12 targets main and therefore still sees the old test behavior. No ephemeral GitHub runner IP was added to Brevo, and no production email was sent by this run.
