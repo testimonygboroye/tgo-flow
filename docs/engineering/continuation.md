@@ -31,3 +31,8 @@
 The documentation PR branch's Backend Tests run [#52982070282](https://github.com/testimonygboroye/tgo-flow/actions/runs/52982070282) failed in src/tests/workspace.test.ts: the test attempted a real Brevo request and received HTTP 401 because the GitHub runner IP was not allowlisted. Frontend lint/production build and backend production build passed; backend tests failed (1 suite, 6 tests) and the build step was skipped. This is a test-isolation defect, not a workspace authorization failure.
 
 The existing [PR #2](https://github.com/testimonygboroye/tgo-flow/pull/2) already contains the corrective test harness: it mocks the Brevo email functions, uses CI-only values/ci@example.invalid addresses and a disposable per-run MongoDB service. Its previous final Quality Gates run [#47535223992](https://github.com/testimonygboroye/tgo-flow/actions/runs/47535223992) passed backend tests/build and frontend tests/lint/build. PR #2 remains open/unmerged; the docs PR #12 targets main and therefore still sees the old test behavior. No ephemeral GitHub runner IP was added to Brevo, and no production email was sent by this run.
+
+
+## Latest rerun — 31 December 2026
+
+The follow-up Backend Tests run [#52983039304](https://github.com/testimonygboroye/tgo-flow/actions/runs/52983039304) repeated the same test-isolation failure: workspace.test.ts attempted a real Brevo send and received HTTP 401 from a different, ephemeral GitHub-hosted runner IP. One suite failed and 6 of 24 tests failed; the other 2 suites and 18 tests passed. This confirms that authorizing individual GitHub runner IPs is not a safe or stable fix. Keep the test-only Brevo mock and disposable MongoDB approach in existing PR #2 as the corrective path.
