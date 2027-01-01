@@ -107,3 +107,12 @@ Updated `.github/workflows/test.yml` on PR #3. Replaced the real sender/owner em
 ## 2027-01-01 final verification
 
 - Current PR #2 head [fb08f34](https://github.com/testimonygboroye/tgo-flow/commit/fb08f34258336f55aec0833a94608f333412836c) passed fresh [Quality Gates #53154499414](https://github.com/testimonygboroye/tgo-flow/actions/runs/53154499414): backend tests/build and frontend tests/lint/build.
+
+
+## 2027-01-01 — engineering run 13
+
+- Rechecked main [3c5bda54](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9), README, server/client scripts, workspace/invite flows, open PRs and CI.
+- [PR #2](https://github.com/testimonygboroye/tgo-flow/pull/2) head [5e1a2ed2](https://github.com/testimonygboroye/tgo-flow/commit/5e1a2ed2) passed backend/frontend Quality Gates [#53156078621](https://github.com/testimonygboroye/tgo-flow/actions/runs/53156078621): backend `npm ci --include=dev`, `npm test -- --runInBand`, `npm run build`; frontend `npm ci`, `npm test`, `npm run lint`, `npm run build`.
+- The earlier PR #12 run [#52983424040](https://github.com/testimonygboroye/tgo-flow/actions/runs/52983424040) failed because the workspace integration test called Brevo and received HTTP 401 from runner IP 52.149.13.23. PR #2 contains the existing isolation correction; no Brevo IP allowlisting change was made.
+- PR #11 workspace lifecycle head [c164f8b0](https://github.com/testimonygboroye/tgo-flow/commit/c164f8b0) passed [#52770835843](https://github.com/testimonygboroye/tgo-flow/actions/runs/52770835843). PRs #2/#11/#12 remain unmerged.
+- Report: [2027-01-01 run 13](./runs/2027-01-01-run13.md). No deployment or production-data change.
