@@ -95,3 +95,11 @@ Updated `.github/workflows/test.yml` on PR #3. Replaced the real sender/owner em
 - No new reproducible application defect justified a source change. PR #2 Quality Gates [#48087392524](https://github.com/testimonygboroye/tgo-flow/actions/runs/48087392524) passed backend `npm ci --include=dev`, `npm test -- --runInBand`, `npm run build`, and frontend `npm ci`, `npm test`, `npm run lint`, `npm run build`.
 - PR #2/#3 still overlap on the workflow and frontend/workspace files and must be reconciled before merging. PR #1 remains a separate task-move/invitation reliability fix. All are unmerged and undeployed.
 - [Dated report](continuation-2026-12-09.md).
+
+
+## 2027-01-01 run 12
+
+- Inspected main [3c5bda5](https://github.com/testimonygboroye/tgo-flow/commit/3c5bda54aed2526a71bd7179ab4588ebf8147ff9), README, server/client scripts, workspace tests/service, CI and open PRs/issues. No open non-PR issues returned.
+- Main-based docs run [#52983424040](https://github.com/testimonygboroye/tgo-flow/actions/runs/52983424040) failed because main's workspace integration test still calls real Brevo. Existing [PR #2](https://github.com/testimonygboroye/tgo-flow/pull/2) already mocks the email adapter and uses disposable MongoDB plus CI-only values; prior full gates #47535223992 passed.
+- PRs #2/#6/#10/#11 overlap in workspace/test workflow changes and need dependency-order reconciliation. No new application source change, production email, data change, merge or deployment.
+- Report: [2027-01-01 run 12](./runs/2027-01-01-run12.md). Next: rerun PR #2 on its current head and reconcile the overlapping workspace PRs before merge.
